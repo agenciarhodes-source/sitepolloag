@@ -1,6 +1,6 @@
 import SectionReveal, { StaggerContainer, StaggerItem } from '@/components/SectionReveal';
 import {
-  Section, Heading, CtaButton, GhostLink, TextLink, MissionDemo,
+  Section, Heading, CtaButton, GhostLink, TextLink, MissionDemo, ConnectedSection, SecondBrainSection,
   FaqList, FinalCta,
 } from '@/components/v2';
 import {
@@ -272,8 +272,10 @@ export default function Home() {
       <Hero />
       <Problem />
       <Solution />
+      <ConnectedSection />
       <Pillars />
       <FlipOs />
+      <SecondBrainSection tone="deep" />
       <Mission />
       <Method />
       <Measure />

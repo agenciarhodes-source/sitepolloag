@@ -2,6 +2,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, Check } from 'lucide-react';
 import SectionReveal from '@/components/SectionReveal';
+import { CompanyWeb, SecondBrain } from '@/components/Visuals';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { CTA_URL } from '@/seo/config';
 import {
@@ -135,5 +136,45 @@ export function FinalCta({ title = 'Vamos entender onde sua empresa pode crescer
         </SectionReveal>
       </div>
     </section>
+  );
+}
+
+export function ConnectedSection() {
+  return (
+    <Section tone="deep" labelledBy="conectada" className="grain overflow-hidden">
+      <Heading id="conectada" center title="Sua empresa no centro, com tudo conectado."
+        text="Vendas, atendimento, financeiro, marketing e operação reunidos em uma visão só. A informação circula entre as áreas em tempo real, conforme as ferramentas que a empresa já usa e as integrações disponíveis." />
+      <SectionReveal className="max-w-3xl mx-auto"><CompanyWeb /></SectionReveal>
+    </Section>
+  );
+}
+
+export function SecondBrainSection({ tone = 'base' }) {
+  return (
+    <Section tone={tone} labelledBy="segundo-cerebro" className="overflow-hidden">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div className="lg:col-span-5">
+          <SectionReveal>
+            <span className="inline-flex items-center text-xs font-medium px-2.5 py-1 rounded-full border bg-[#3a2410] text-[#f2b27a] border-[#6a4220] mb-4">Em desenvolvimento</span>
+          </SectionReveal>
+          <Heading id="segundo-cerebro" title="O segundo cérebro da sua empresa."
+            text="Cada cliente, reunião, decisão, campanha e resultado vira conhecimento conectado. Em vez de arquivos soltos e conversas que se perdem, a empresa passa a enxergar como as informações se relacionam e o que aprendeu ao longo do tempo." />
+          <SectionReveal>
+            <CheckList items={[
+              'Entender por que um resultado aconteceu, não só o número',
+              'Recuperar o histórico de um cliente ou de uma decisão em segundos',
+              'Preservar o que a empresa aprendeu, mesmo quando pessoas mudam',
+            ]} />
+            <p className="text-brand-subtle text-xs mt-6">Ilustração de um recurso que estamos construindo. Passe o mouse ou toque nos temas para ver as conexões.</p>
+          </SectionReveal>
+        </div>
+        <SectionReveal delay={0.1} className="lg:col-span-7">
+          <div className="relative rounded-3xl border border-[#3A231D] bg-[#0F0504] p-3 md:p-5 shadow-[0_30px_80px_rgba(0,0,0,.45)]">
+            <div className="absolute inset-0 rounded-3xl pointer-events-none" style={{ background: 'radial-gradient(circle at 50% 45%, rgba(202,110,35,.14), transparent 60%)' }} aria-hidden="true" />
+            <SecondBrain />
+          </div>
+        </SectionReveal>
+      </div>
+    </Section>
   );
 }

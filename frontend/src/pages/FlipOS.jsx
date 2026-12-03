@@ -1,5 +1,5 @@
 import SectionReveal from '@/components/SectionReveal';
-import { Section, Heading, CtaButton, GhostLink, MissionDemo, CheckList, FinalCta } from '@/components/v2';
+import { Section, Heading, CtaButton, GhostLink, MissionDemo, ConnectedSection, SecondBrainSection, CheckList, FinalCta } from '@/components/v2';
 import { FLIP_JOURNEY, FLIP_BENEFITS, GOVERNANCE, LEVELS } from '@/content/site';
 
 export default function FlipOS() {
@@ -38,6 +38,10 @@ export default function FlipOS() {
         </div>
         <p className="text-brand-subtle text-sm mt-6">Os recursos disponíveis dependem do escopo contratado. Alguns estão em evolução, e isso fica claro na proposta.</p>
       </Section>
+
+      <ConnectedSection />
+
+      <SecondBrainSection tone="alt" />
 
       <Section labelledBy="jornada">
         <Heading id="jornada" title="Do conhecimento ao aprendizado." text="O Flip OS acompanha a forma como uma empresa pensa e age." />
