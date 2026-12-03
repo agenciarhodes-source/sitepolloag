@@ -41,7 +41,7 @@ export const ROUTE_META = {
   '/flip-os': {
     title: 'Flip OS — Inteligência Institucional para Empresas | Pollo.ag',
     description:
-      'Flip OS: tecnologia proprietária da Pollo.ag que conecta conhecimento, dados, pessoas, agentes e sistemas para apoiar decisões e execução, com governança do empresário.',
+      'Flip OS: tecnologia proprietária da Pollo.ag que preserva o conhecimento da empresa, conecta informações e acompanha objetivos, com o empresário no comando.',
   },
   '/trafego-pago': {
     title: 'Agência de Tráfego Pago em Teresina — Meta e Google Ads',

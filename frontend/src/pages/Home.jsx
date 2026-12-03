@@ -1,6 +1,6 @@
 import SectionReveal, { StaggerContainer, StaggerItem } from '@/components/SectionReveal';
 import {
-  Section, Heading, CtaButton, GhostLink, TextLink, ArchitectureDiagram, MissionDemo,
+  Section, Heading, CtaButton, GhostLink, TextLink, GoalCard, MissionDemo,
   MetricsExample, FaqList, FinalCta,
 } from '@/components/v2';
 import {
@@ -35,9 +35,7 @@ function Hero() {
           <p className="text-brand-subtle text-sm mt-6">Tecnologia própria. Acompanhamento humano. Foco em resultados empresariais.</p>
         </SectionReveal>
         <SectionReveal instant className="lg:col-span-5">
-          <div className="bg-[#160907]/80 backdrop-blur border border-[#3A231D] rounded-3xl p-5 md:p-6 shadow-[0_30px_80px_rgba(0,0,0,.45)]">
-            <ArchitectureDiagram compact />
-          </div>
+          <GoalCard />
         </SectionReveal>
       </div>
     </section>
@@ -71,7 +69,7 @@ function Solution() {
   return (
     <Section labelledBy="solucao">
       <Heading id="solucao" title="Estratégia humana. Inteligência institucional. Execução contínua."
-        text="Atuamos ao lado do empresário para compreender sua operação, organizar prioridades e acompanhar indicadores. O Flip OS foi concebido para ampliar essa capacidade ao conectar dados, memória, raciocínio, agentes, processos e ferramentas, preservando o contexto e acompanhando os objetivos ao longo do tempo, dentro das integrações e permissões disponíveis." />
+        text="Atuamos ao lado do empresário para compreender sua operação, organizar prioridades e acompanhar indicadores. O Flip OS amplia essa capacidade: preserva o conhecimento da empresa, conecta as informações que importam e acompanha os objetivos ao longo do tempo, sempre com a sua aprovação." />
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
         {SOLUTION_BLOCKS.map((b, i) => (
           <SectionReveal key={b.title} delay={i * 0.1}>
@@ -116,30 +114,25 @@ function FlipOs() {
     <Section labelledBy="flipos" className="grain">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
         <div>
-          <Heading id="flipos" title="Conheça o Flip OS, nosso sistema operacional de inteligência institucional."
-            text="Uma inteligência concebida para compreender a empresa, preservar seu conhecimento, conectar sistemas, coordenar competências e acompanhar seus objetivos. O Flip OS reúne inteligência artificial, dados, memória empresarial, agentes e ferramentas em uma estrutura de planejamento, colaboração e execução autorizada. Não é o serviço inteiro: é a infraestrutura que potencializa o trabalho da Pollo.ag e do empresário." />
+          <Heading id="flipos" title="Conheça o Flip OS, a nossa tecnologia de inteligência institucional."
+            text="Uma inteligência concebida para compreender a empresa, preservar seu conhecimento, conectar as informações que importam e acompanhar seus objetivos. Não é o serviço inteiro: é a tecnologia que potencializa o trabalho da Pollo.ag e do empresário." />
           <SectionReveal>
             <blockquote className="border-l-2 border-[#CA6E23] pl-5 font-sora text-lg md:text-xl text-brand-text leading-relaxed">
               Sua empresa não precisa começar do zero a cada conversa. O conhecimento deve permanecer, as decisões devem ter continuidade e as ações devem estar conectadas aos objetivos do negócio.
             </blockquote>
           </SectionReveal>
-          <SectionReveal className="mt-10">
-            <p className="font-sora font-semibold text-brand-text mb-4">Mais do que um software com IA</p>
-            <ol className="flex flex-col gap-3">
-              {LEVELS.map((l, i) => (
-                <li key={l.name} className={`rounded-xl border p-4 ${i === 2 ? 'border-[#CA6E23]/60 bg-[#CA6E23]/10' : 'border-[#3A231D] bg-brand-surface1'}`}>
-                  <p className="text-brand-text font-semibold text-sm">{l.name}</p>
-                  <p className="text-brand-subtle text-sm mt-1">{l.desc}</p>
-                </li>
-              ))}
-            </ol>
-          </SectionReveal>
           <SectionReveal className="mt-8"><TextLink to="/flip-os">Conhecer o Flip OS</TextLink></SectionReveal>
         </div>
-        <SectionReveal delay={0.15} direction="right">
-          <div className="bg-[#160907] border border-[#3A231D] rounded-3xl p-5 md:p-7">
-            <ArchitectureDiagram />
-          </div>
+        <SectionReveal delay={0.15}>
+          <p className="font-sora font-semibold text-brand-text mb-4">Mais do que um software com IA</p>
+          <ol className="flex flex-col gap-3">
+            {LEVELS.map((l, i) => (
+              <li key={l.name} className={`rounded-2xl border p-5 ${i === 2 ? 'border-[#CA6E23]/60 bg-[#CA6E23]/10' : 'border-[#3A231D] bg-brand-surface1'}`}>
+                <p className="text-brand-text font-semibold">{l.name}</p>
+                <p className="text-brand-subtle text-sm mt-1 leading-relaxed">{l.desc}</p>
+              </li>
+            ))}
+          </ol>
         </SectionReveal>
       </div>
     </Section>

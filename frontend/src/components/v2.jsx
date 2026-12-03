@@ -5,7 +5,7 @@ import SectionReveal from '@/components/SectionReveal';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { CTA_URL } from '@/seo/config';
 import {
-  CTA_LABEL, STATUS, ARCHITECTURE, MISSION_GOAL, MISSION_STEPS, MISSION_CADENCE,
+  CTA_LABEL, MISSION_GOAL, MISSION_STEPS, MISSION_CADENCE,
   METRICS_EXAMPLE, FAQ,
 } from '@/content/site';
 
@@ -53,43 +53,31 @@ export function TextLink({ to, children }) {
   );
 }
 
-export function StatusBadge({ status }) {
-  const s = STATUS[status] || STATUS.futuro;
-  const tone = {
-    ok: 'bg-[#1d3b23] text-[#9fe0a9] border-[#2f5f38]',
-    mid: 'bg-[#3a2410] text-[#f2b27a] border-[#6a4220]',
-    low: 'bg-[#24110E] text-brand-subtle border-[#3A231D]',
-  }[s.tone];
-  return <span className={`inline-flex items-center whitespace-nowrap text-xs font-medium px-2.5 py-1 rounded-full border ${tone}`}>{s.label}</span>;
-}
-
-// Diagrama conceitual em HTML: o texto é lido por buscadores e leitores de tela.
-export function ArchitectureDiagram({ compact = false }) {
-  const items = compact ? ARCHITECTURE.filter((l) => ['owner', 'service', 'core', 'data', 'result'].includes(l.kind) && l.name !== 'Pollo CEO') : ARCHITECTURE;
-  const style = {
-    owner: 'border-[#E8893C]/60 bg-[#2a120c]',
-    service: 'border-[#CA6E23] bg-[#CA6E23]/15',
-    core: 'border-[#A34E1B] bg-[#1E0D0A]',
-    areas: 'border-[#3A231D] bg-[#160907]',
-    data: 'border-[#3A231D] bg-[#160907]',
-    result: 'border-[#CA6E23]/70 bg-gradient-to-r from-[#8C3A11]/40 to-[#CA6E23]/30',
-  };
+// Ilustração da experiência (objetivo → plano → acompanhamento). Não mostra arquitetura nem componentes internos.
+export function GoalCard() {
+  const goals = [
+    { t: 'Recuperar clientes inativos', p: 72 },
+    { t: 'Aumentar conversão do atendimento', p: 48 },
+    { t: 'Reduzir custo por venda', p: 35 },
+  ];
   return (
-    <figure className="relative" aria-label="Arquitetura conceitual: do empresário aos resultados">
-      <ol className="flex flex-col items-stretch">
-        {items.map((l, i) => (
-          <li key={l.name} className="flex flex-col items-center">
-            <div className={`w-full rounded-xl border px-4 py-3 text-center ${style[l.kind]}`}>
-              <p className="font-sora font-semibold text-brand-text text-sm md:text-base">{l.name}</p>
-              <p className="text-brand-subtle text-xs md:text-[13px] mt-0.5 leading-snug">{l.sub}</p>
-            </div>
-            {i < items.length - 1 && <span aria-hidden="true" className="block w-px h-4 bg-gradient-to-b from-[#CA6E23] to-[#3A231D]" />}
+    <figure className="bg-[#160907]/85 backdrop-blur border border-[#3A231D] rounded-3xl p-6 md:p-7 shadow-[0_30px_80px_rgba(0,0,0,.45)]" aria-label="Ilustração: um objetivo da empresa desdobrado em metas acompanhadas">
+      <p className="text-xs text-brand-subtle">Ilustração · dados hipotéticos</p>
+      <p className="text-xs text-brand-cta font-semibold mt-4">Objetivo do semestre</p>
+      <p className="font-sora text-lg md:text-xl font-semibold text-brand-text leading-snug mt-1">Crescer o faturamento preservando a margem</p>
+      <ul className="mt-6 flex flex-col gap-4">
+        {goals.map((g) => (
+          <li key={g.t}>
+            <div className="flex justify-between gap-3 text-sm"><span className="text-brand-muted">{g.t}</span><span className="text-brand-subtle tabular-nums">{g.p}%</span></div>
+            <div className="h-2 mt-1.5 rounded-full bg-[#24110E] overflow-hidden"><div className="h-full rounded-full gradient-bg" style={{ width: `${g.p}%` }} /></div>
           </li>
         ))}
-      </ol>
-      <figcaption className="text-brand-subtle text-xs mt-4 leading-relaxed">
-        Arquitetura conceitual. Nem todos os componentes estão em produção. A governança é transversal: os agentes só acessam conhecimento autorizado, e as integrações alimentam o sistema sem exigir a troca de toda a tecnologia da empresa.
-      </figcaption>
+      </ul>
+      <div className="mt-6 grid grid-cols-2 gap-3">
+        <div className="rounded-xl border border-[#3A231D] bg-[#1E0D0A] p-3"><p className="text-xs text-brand-subtle">Próxima revisão</p><p className="text-sm text-brand-text mt-0.5">Reunião mensal</p></div>
+        <div className="rounded-xl border border-[#E8893C]/50 bg-[#CA6E23]/12 p-3"><p className="text-xs text-[#E8893C]">Aguardando você</p><p className="text-sm text-brand-text mt-0.5">Aprovar orçamento</p></div>
+      </div>
+      <figcaption className="sr-only">Exemplo ilustrativo de um objetivo com três metas, revisão mensal e uma decisão aguardando aprovação do empresário.</figcaption>
     </figure>
   );
 }
@@ -104,7 +92,7 @@ export function MissionDemo() {
           <p className="text-brand-text text-sm leading-relaxed">{MISSION_GOAL}</p>
         </div>
         <div className="max-w-[92%] bg-[#CA6E23]/12 border border-[#CA6E23]/40 rounded-2xl rounded-bl-sm px-4 py-3">
-          <p className="text-xs text-brand-cta mb-1">Pollo CEO</p>
+          <p className="text-xs text-brand-cta mb-1">Flip OS</p>
           <p className="text-brand-muted text-sm leading-relaxed">Antes de propor qualquer ação, vou entender onde a empresa está hoje, consultar o que já sabemos sobre o negócio e reunir as áreas envolvidas. O plano ao lado depende da sua aprovação.</p>
         </div>
         <div className="mt-auto pt-4 border-t border-[#3A231D]">

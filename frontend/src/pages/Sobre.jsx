@@ -5,7 +5,7 @@ import { PILLARS } from '@/content/site';
 const ROLES = [
   { name: 'Pollo.ag', desc: 'A parceira: relacionamento, diagnóstico, metodologia e acompanhamento humano.' },
   { name: 'Consultoria', desc: 'O serviço: compreender o negócio, definir prioridades e orientar a execução.' },
-  { name: 'Flip OS', desc: 'A tecnologia: conhecimento, raciocínio, planejamento, colaboração, integração e aprendizado.' },
+  { name: 'Flip OS', desc: 'A tecnologia: preserva o conhecimento da empresa, conecta informações e acompanha os objetivos.' },
   { name: 'Empresário', desc: 'O comando: define objetivos, mantém a autoridade e aprova as decisões críticas.' },
   { name: 'Resultado', desc: 'O objetivo: crescimento sustentável, rentabilidade, caixa, demanda e retenção.' },
 ];

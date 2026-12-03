@@ -6,35 +6,14 @@ export const CTA_LABEL = 'Agendar conversa estratégica';
 
 export const SIGNATURE = 'Inteligência que gera valor.';
 
-// ---------- Status do ecossistema ----------
-// Inventário público. Classificação: disponivel | homologacao | desenvolvimento | futuro.
-// PENDENTE DE VALIDAÇÃO (Diego): confirmar o status de cada item antes de publicar.
-// Na ausência de evidência, nada é marcado como disponível.
-export const STATUS = {
-  disponivel: { label: 'Disponível', tone: 'ok' },
-  homologacao: { label: 'Em homologação', tone: 'mid' },
-  desenvolvimento: { label: 'Em desenvolvimento', tone: 'mid' },
-  futuro: { label: 'Visão futura', tone: 'low' },
-};
-
-export const ECOSYSTEM = [
-  { name: 'FlipForm', status: 'disponivel', desc: 'Plataforma operacional: organização de processos e dados comerciais.' },
-  { name: 'Pollo CEO', status: 'desenvolvimento', desc: 'Interface executiva conversacional para perguntas, análises, objetivos e coordenação.' },
-  { name: 'Cérebro', status: 'desenvolvimento', desc: 'Memória empresarial persistente, compartilhada conforme permissões e independente do modelo de IA.' },
-  { name: 'Flip Intelligence', status: 'desenvolvimento', desc: 'Análise, indicadores, visualizações e previsões, integrada ao FlipForm.' },
-  { name: 'Flip Ads', status: 'desenvolvimento', desc: 'Inteligência de aquisição, campanhas e marketing, integrada ao FlipForm.' },
-  { name: 'Flip Voice', status: 'desenvolvimento', desc: 'Infraestrutura de comunicação por voz.' },
-  { name: 'Agentes especializados', status: 'desenvolvimento', desc: 'Apoio à análise e à execução por área, sob limites e permissões.' },
-  { name: 'Integrações', status: 'homologacao', desc: 'Conexão autorizada com sistemas internos e externos, conforme viabilidade técnica.' },
-];
-
-export const EVOLUTION = [
-  { name: 'Missões de longo prazo', desc: 'Objetivos acompanhados por dias, semanas ou meses como sequências de trabalho persistentes, com checkpoints.' },
-  { name: 'Reuniões inteligentes', desc: 'Reuniões entre consultores, empresário e agentes, com pauta, registro e próximos passos.' },
-  { name: 'Dreaming', desc: 'Consolidação periódica do conhecimento e descoberta de padrões verificáveis.' },
-  { name: 'Grafos de conhecimento', desc: 'Relações entre clientes, decisões, processos e resultados, para dar contexto às análises.' },
-  { name: 'Colaboração entre agentes', desc: 'Especialistas que compartilham o mesmo contexto autorizado e somam perspectivas.' },
-  { name: 'Recuperação seletiva de contexto', desc: 'Cada agente usa só o conhecimento necessário para a missão, consultando a fonte original quando preciso.' },
+// ---------- Flip OS: o que faz pela empresa (sem expor arquitetura ou componentes internos) ----------
+export const FLIP_BENEFITS = [
+  { title: 'Conhecimento que não se perde', desc: 'Histórico, decisões e aprendizados da empresa ficam organizados e disponíveis, mesmo quando pessoas ou ferramentas mudam.' },
+  { title: 'Visão clara do negócio', desc: 'As informações que estão espalhadas entre sistemas e planilhas passam a contar uma história só.' },
+  { title: 'Objetivos que viram plano', desc: 'Metas do empresário são desdobradas em prioridades, responsáveis e indicadores.' },
+  { title: 'Acompanhamento contínuo', desc: 'Revisões periódicas mostram o que avançou, o que saiu da rota e o que precisa de decisão.' },
+  { title: 'Integração com o que você já usa', desc: 'Conecta-se às ferramentas atuais da empresa quando for viável, sem obrigar a trocar tudo.' },
+  { title: 'Você no comando', desc: 'Nada relevante acontece sem a sua aprovação. Você define limites e pode revisar tudo.' },
 ];
 
 // ---------- Home ----------
@@ -47,7 +26,7 @@ export const PAINS = [
 
 export const SOLUTION_BLOCKS = [
   { title: 'Consultoria estratégica', desc: 'Diagnóstico, planejamento, orientação e acompanhamento humano.', to: '/consultoria', link: 'Conhecer a consultoria' },
-  { title: 'Inteligência institucional', desc: 'Flip OS: conhecimento persistente, dados integrados, planejamento, colaboração e apoio à execução autorizada.', to: '/flip-os', link: 'Conhecer o Flip OS' },
+  { title: 'Inteligência institucional', desc: 'Flip OS: o conhecimento da empresa preservado, informações conectadas e objetivos acompanhados, com a sua aprovação.', to: '/flip-os', link: 'Conhecer o Flip OS' },
   { title: 'Resultados mensuráveis', desc: 'Indicadores, metas e avaliação do impacto econômico de cada iniciativa.', to: '/metodo', link: 'Ver como medimos' },
 ];
 
@@ -62,19 +41,7 @@ export const PILLARS = [
 export const LEVELS = [
   { name: 'Software com IA', desc: 'Apoia uma tarefa dentro de uma ferramenta.' },
   { name: 'IA que utiliza ferramentas', desc: 'Coordena várias ferramentas para realizar uma atividade.' },
-  { name: 'Inteligência institucional', desc: 'Mantém contexto, metas e aprendizado da empresa, coordenando pessoas, agentes e ferramentas para resultados sustentados e mensuráveis.' },
-];
-
-// Arquitetura conceitual (camadas de cima para baixo)
-export const ARCHITECTURE = [
-  { name: 'Empresário', sub: 'Objetivos · Governança · Autoridade', kind: 'owner' },
-  { name: 'Pollo.ag', sub: 'Consultoria estratégica contínua', kind: 'service' },
-  { name: 'Flip OS', sub: 'Infraestrutura de inteligência institucional', kind: 'core' },
-  { name: 'Pollo CEO', sub: 'Coordenação e análise executiva', kind: 'core' },
-  { name: 'Financeiro · Comercial · Marketing · Operações', sub: 'Especialistas humanos e agentes por área', kind: 'areas' },
-  { name: 'Cérebro empresarial', sub: 'Conhecimento · Contexto · Histórico · Aprendizado · Missões · Colaboração · Execução · Governança', kind: 'core' },
-  { name: 'Dados e integrações via API', sub: 'FlipForm · ERP · CRM · Outros sistemas', kind: 'data' },
-  { name: 'Resultados acompanhados', sub: 'Lucro · Faturamento · Caixa · Retenção', kind: 'result' },
+  { name: 'Inteligência institucional', desc: 'Mantém contexto, metas e aprendizado da empresa, coordenando pessoas e ferramentas para resultados sustentados e mensuráveis.' },
 ];
 
 export const MISSION_GOAL = 'Quero aumentar meu faturamento em 30% nos próximos seis meses, preservando minha margem de lucro e a qualidade do atendimento.';
@@ -118,7 +85,7 @@ export const METRICS_PRIMARY = [
   'Retenção',
   'Retorno dos investimentos',
 ];
-export const METRICS_SECONDARY = ['Horas economizadas', 'Tarefas automatizadas', 'Quantidade de agentes', 'Custo de IA'];
+export const METRICS_SECONDARY = ['Horas economizadas', 'Tarefas automatizadas', 'Volume de automações', 'Custo de IA'];
 
 // Exemplo hipotético (documento de métricas do projeto). Não é case nem resultado de cliente.
 export const METRICS_EXAMPLE = [
@@ -130,9 +97,9 @@ export const METRICS_EXAMPLE = [
 export const DIFFERENTIALS = [
   { title: 'Acompanhamento contínuo', desc: 'O relacionamento não termina na entrega de um relatório ou de uma ferramenta.' },
   { title: 'Consultoria e tecnologia integradas', desc: 'Conhecimento humano, dados e recursos tecnológicos trabalhando juntos.' },
-  { title: 'Conhecimento que permanece', desc: 'Uma memória institucional viva, com histórico, fontes e portabilidade, que continua mesmo quando o modelo de IA muda.' },
-  { title: 'Inteligência orientada a objetivos', desc: 'Metas desdobradas em missões e ações acompanháveis, não em comandos isolados.' },
-  { title: 'Colaboração multidisciplinar', desc: 'Especialistas humanos e agentes com perspectivas diferentes sobre o mesmo contexto autorizado.' },
+  { title: 'Conhecimento que permanece', desc: 'O histórico, as decisões e os aprendizados da empresa ficam preservados e continuam disponíveis com o passar do tempo.' },
+  { title: 'Inteligência orientada a objetivos', desc: 'Metas desdobradas em ações acompanháveis, não em pedidos isolados.' },
+  { title: 'Colaboração multidisciplinar', desc: 'Visões comercial, financeira, de marketing e de operações trabalhando sobre o mesmo contexto.' },
   { title: 'Integração com o que você já usa', desc: 'Menos substituições desnecessárias, quando tecnicamente viável.' },
   { title: 'Foco em impacto econômico', desc: 'Iniciativas acompanhadas por benefícios, custos, riscos e resultados.' },
   { title: 'Autoridade do empresário', desc: 'Ações críticas e mudanças relevantes dependem das permissões e aprovações que você definir.' },
@@ -158,7 +125,7 @@ export const FAQ = [
   { q: 'A inteligência artificial toma decisões no lugar do empresário?', a: 'Não. O empresário define objetivos e autoridade. As ações são limitadas por permissões e aprovações aplicáveis.' },
   { q: 'Como os resultados são acompanhados?', a: 'Definimos indicadores, linha de base e metas compatíveis com o negócio, acompanhando a evolução e os custos das iniciativas. Não garantimos resultados financeiros específicos.' },
   { q: 'Como funciona a contratação?', a: 'Começamos por uma conversa para compreender a empresa, suas prioridades e o escopo adequado. A proposta comercial é apresentada após essa avaliação.' },
-  { q: 'Todos os recursos do Flip OS estão disponíveis?', a: 'A disponibilidade depende dos módulos homologados, integrações e escopo contratado. Na página do Flip OS, cada componente mostra seu estágio atual.' },
+  { q: 'Todos os recursos do Flip OS estão disponíveis?', a: 'A disponibilidade depende do escopo contratado e dos recursos já liberados. Alguns estão em evolução, e isso fica claro na proposta.' },
 ];
 
 // ---------- Consultoria ----------
@@ -202,10 +169,10 @@ export const CAPABILITIES = [
 
 // ---------- Flip OS ----------
 export const FLIP_JOURNEY = [
-  { title: 'Conhecer', desc: 'Reúne o conhecimento da empresa: histórico, decisões, processos e dados autorizados.' },
+  { title: 'Conhecer', desc: 'Reúne o que a empresa sabe: histórico, decisões, processos e informações autorizadas.' },
   { title: 'Compreender', desc: 'Relaciona informações para explicar a situação atual e suas causas.' },
   { title: 'Planejar', desc: 'Transforma objetivos em metas, iniciativas e micro metas.' },
-  { title: 'Coordenar', desc: 'Organiza pessoas, agentes e ferramentas em torno do mesmo plano.' },
+  { title: 'Coordenar', desc: 'Organiza pessoas e ferramentas em torno do mesmo plano.' },
   { title: 'Executar', desc: 'Apoia ações autorizadas, dentro de limites e aprovações.' },
   { title: 'Medir', desc: 'Compara resultados com a linha de base e com as metas.' },
   { title: 'Aprender', desc: 'Registra o que funcionou para o próximo ciclo.' },
@@ -213,10 +180,10 @@ export const FLIP_JOURNEY = [
 
 export const GOVERNANCE = [
   'O empresário define objetivos, prazos e orçamento',
-  'Cada agente acessa somente o conhecimento autorizado',
+  'A tecnologia só usa as informações que você autorizar',
   'Execução externa, mudanças sensíveis e compromissos financeiros dependem de aprovação',
   'A autonomia pode ser pausada, revisada ou revogada a qualquer momento',
-  'Todas as ações ficam registradas para auditoria',
+  'Tudo fica registrado para você consultar quando quiser',
 ];
 
 // ---------- Soluções ----------
