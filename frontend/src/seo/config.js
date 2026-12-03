@@ -29,9 +29,19 @@ const T = (t) => `${t} | pollo.ag`;
 
 export const ROUTE_META = {
   '/': {
-    title: 'Agência de Marketing de Performance em Teresina | pollo.ag',
+    title: 'Pollo.ag | Consultoria estratégica e inteligência empresarial',
     description:
-      'Agência de marketing de performance em Teresina: tráfego pago, CRM, automação com IA e redes sociais. Cases com ROAS de 20x. Peça seu diagnóstico gratuito.',
+      'Consultoria estratégica e inteligência institucional para empresas que querem crescer com rentabilidade e controle. Conheça nossa metodologia e o Flip OS.',
+  },
+  '/consultoria': {
+    title: 'Consultoria Estratégica Empresarial Contínua | Pollo.ag',
+    description:
+      'Consultoria estratégica contínua para empresas: diagnóstico, metas, crescimento comercial, indicadores e acompanhamento executivo, com apoio do Flip OS.',
+  },
+  '/flip-os': {
+    title: 'Flip OS — Inteligência Institucional para Empresas | Pollo.ag',
+    description:
+      'Flip OS: tecnologia proprietária da Pollo.ag que conecta conhecimento, dados, pessoas, agentes e sistemas para apoiar decisões e execução, com governança do empresário.',
   },
   '/trafego-pago': {
     title: 'Agência de Tráfego Pago em Teresina — Meta e Google Ads',
@@ -64,19 +74,19 @@ export const ROUTE_META = {
       'Diagnóstico de SEO e estratégia de conteúdo que gera demanda orgânica qualificada. Mais visitas do Google e mais leads, sem depender só de anúncios.',
   },
   '/solucoes': {
-    title: 'Soluções de Marketing Digital | pollo.ag',
+    title: 'Soluções: Crescimento, Gestão e Dados | Pollo.ag',
     description:
-      'Tráfego pago, CRM, automação com IA, SEO e redes sociais integrados num só sistema de crescimento. Conheça as soluções da pollo.ag.',
+      'Crescimento comercial, inteligência de gestão, eficiência operacional e integração de dados para empresas B2B, clínicas, escritórios e prestadores de serviços.',
   },
   '/metodo': {
-    title: 'Nosso Método de Growth em 4 Etapas | pollo.ag',
+    title: 'Como Trabalhamos: Método Pollo 360° | Pollo.ag',
     description:
-      'Diagnóstico, arquitetura, execução e rotina: o método pollo.ag para transformar marketing digital em crescimento previsível.',
+      'Diagnosticar, conectar, planejar, executar, mensurar e evoluir: o ciclo contínuo da Pollo.ag para transformar objetivos em resultados acompanhados.',
   },
   '/sobre': {
-    title: 'Sobre a pollo.ag — Agência em Teresina, PI',
+    title: 'Sobre a Pollo.ag — Inteligência que gera valor',
     description:
-      'A pollo.ag é uma agência de marketing de performance de Teresina, PI, que une tráfego pago, CRM e IA com atendimento em todo o Brasil.',
+      'A Pollo.ag, de Teresina (PI), une consultoria estratégica contínua e a tecnologia própria Flip OS para ajudar empresas de todo o Brasil a crescer com controle.',
   },
   '/diagnostico': {
     title: 'Diagnóstico de Marketing Digital Gratuito | pollo.ag',
@@ -84,9 +94,9 @@ export const ROUTE_META = {
       'Descubra em 7 a 10 dias onde está o gargalo do seu crescimento: aquisição, conversão ou retenção. Agende seu diagnóstico estratégico com a pollo.ag.',
   },
   '/contato': {
-    title: `Contato — pollo.ag, Teresina ${SITE.phoneDisplay}`,
+    title: `Agendar Conversa Estratégica | Pollo.ag, Teresina ${SITE.phoneDisplay}`,
     description:
-      'Fale com um especialista da pollo.ag pelo WhatsApp (86) 9 9484-9285 ou pelo e-mail atendimento@agenciapollo.com.br. Av. Homero Castelo Branco, 1956, Teresina – PI.',
+      'Agende uma conversa estratégica com a Pollo.ag. WhatsApp (86) 9 9484-9285, e-mail atendimento@agenciapollo.com.br. Av. Homero Castelo Branco, 1956, Teresina – PI.',
   },
   '/conteudos': {
     title: 'Blog de Tráfego Pago, CRM e IA | pollo.ag',
@@ -132,9 +142,12 @@ export const ORGANIZATION_SCHEMA = {
     { '@type': 'State', name: 'Piauí' },
     { '@type': 'Country', name: 'Brasil' },
   ],
+  description: 'Consultoria estratégica e inteligência institucional para empresas que querem crescer com rentabilidade e controle.',
+  slogan: 'Inteligência que gera valor.',
   knowsAbout: [
-    'Tráfego pago', 'Meta Ads', 'Google Ads', 'Gestão de redes sociais',
-    'CRM', 'Automação com IA', 'Atendimento no WhatsApp', 'SEO',
+    'Consultoria estratégica empresarial', 'Inteligência empresarial', 'Inteligência artificial para empresas',
+    'Gestão orientada por dados', 'Integração de sistemas empresariais',
+    'Tráfego pago', 'CRM', 'Automação com IA', 'Atendimento no WhatsApp', 'SEO', 'Gestão de redes sociais',
   ],
   ...(SITE.sameAs.length ? { sameAs: SITE.sameAs } : {}),
 };

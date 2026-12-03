@@ -1,67 +1,58 @@
 import SectionReveal from '@/components/SectionReveal';
-import LeadForm from '@/components/LeadForm';
+import ContactForm from '@/components/ContactForm';
 import { Mail, MessageSquare, MapPin } from 'lucide-react';
 import { SITE, whatsappLink } from '@/seo/config';
 
+const NEXT = [
+  'Uma conversa para entender a empresa, seus objetivos e prioridades',
+  'Avaliação do escopo adequado ao seu momento',
+  'Proposta comercial apresentada depois dessa avaliação',
+];
+
 export default function Contato() {
   return (
-    <div data-testid="contato-page" className="pt-20">
-      <section className="py-28">
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
-            <SectionReveal>
-              <h1 className="font-sora text-4xl md:text-5xl font-bold text-brand-text leading-tight">
-                Fale com{' '}
-                <span className="gradient-text">um especialista.</span>
-              </h1>
-              <p className="text-brand-muted text-lg mt-6 leading-relaxed">
-                Resposta em até 24h úteis. Sem spam, sem proposta automática genérica.
-              </p>
+    <div data-testid="contato-page">
+      <section className="relative overflow-hidden hero-glow grain pt-32 md:pt-40 pb-24" aria-labelledby="contato-title">
+        <div className="absolute inset-0 diag-stripes opacity-60" aria-hidden="true" />
+        <div className="relative max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-2 gap-14 items-start">
+          <SectionReveal instant>
+            <p className="text-brand-cta font-semibold text-sm md:text-base mb-4">Contato</p>
+            <h1 id="contato-title" className="font-sora text-4xl md:text-5xl font-bold text-brand-text leading-[1.06] text-balance">
+              Vamos entender onde sua empresa pode <span className="gradient-text">crescer melhor?</span>
+            </h1>
+            <p className="text-brand-muted text-lg mt-6 leading-relaxed">
+              Conte um pouco sobre a sua empresa e o principal desafio de hoje. Com isso, a primeira conversa já começa pelo que importa.
+            </p>
 
-              <div className="space-y-4 mt-10">
-                <div className="flex items-center gap-3 text-brand-muted text-sm">
-                  <Mail size={18} className="text-brand-cta" />
-                  <a href={`mailto:${SITE.email}`} className="hover:text-brand-cta transition-colors">{SITE.email}</a>
-                </div>
-                <div className="flex items-center gap-3 text-brand-muted text-sm">
-                  <MessageSquare size={18} className="text-brand-cta" />
-                  <a href={whatsappLink('Olá! Vim pelo site da pollo.ag.')} target="_blank" rel="noopener noreferrer" className="hover:text-brand-cta transition-colors">
-                    WhatsApp {SITE.phoneDisplay}
-                  </a>
-                </div>
-                <div className="flex items-start gap-3 text-brand-muted text-sm">
-                  <MapPin size={18} className="text-brand-cta shrink-0" />
-                  <address className="not-italic leading-relaxed">
-                    {SITE.street} · Caixa Postal {SITE.poBox}<br />
-                    {SITE.city} – {SITE.region} · Atendimento em todo o Brasil
-                  </address>
-                </div>
-              </div>
+            <div className="mt-10 bg-[#160907]/85 border border-[#3A231D] rounded-2xl p-6">
+              <p className="font-sora font-semibold text-brand-text mb-3">Como funciona</p>
+              <ol className="space-y-2">
+                {NEXT.map((t, i) => (
+                  <li key={t} className="flex items-start gap-3 text-brand-muted text-sm"><span className="font-sora font-bold text-brand-cta">{i + 1}</span>{t}</li>
+                ))}
+              </ol>
+            </div>
 
-              <div className="mt-10 bg-brand-surface1 border border-[#3A231D] rounded-2xl p-6">
-                <p className="font-sora font-semibold text-brand-text mb-3">Antes de entrar em contato, vale saber:</p>
-                <ul className="space-y-2">
-                  {[
-                    'Respondemos dentro de 24h úteis',
-                    'A primeira conversa é uma call de 30 min',
-                    'Não enviamos proposta sem entender seu contexto',
-                    'Se não formos a solução certa, indicamos quem é',
-                  ].map((item) => (
-                    <li key={item} className="flex items-start gap-2 text-brand-subtle text-sm">
-                      <span className="text-brand-cta mt-0.5">—</span> {item}
-                    </li>
-                  ))}
-                </ul>
+            <div className="space-y-4 mt-8 text-sm text-brand-muted">
+              <a href={whatsappLink('Olá! Quero agendar uma conversa estratégica com a Pollo.ag.')} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 hover:text-brand-cta transition-colors">
+                <MessageSquare size={18} className="text-brand-cta" aria-hidden="true" /> WhatsApp {SITE.phoneDisplay}
+              </a>
+              <a href={`mailto:${SITE.email}`} className="flex items-center gap-3 hover:text-brand-cta transition-colors">
+                <Mail size={18} className="text-brand-cta" aria-hidden="true" /> {SITE.email}
+              </a>
+              <div className="flex items-start gap-3">
+                <MapPin size={18} className="text-brand-cta shrink-0" aria-hidden="true" />
+                <address className="not-italic leading-relaxed">{SITE.street} · Caixa Postal {SITE.poBox}<br />{SITE.city} – {SITE.region} · Atendimento em todo o Brasil</address>
               </div>
-            </SectionReveal>
+            </div>
+          </SectionReveal>
 
-            <SectionReveal delay={0.2}>
-              <div className="bg-brand-surface1 border border-[#3A231D] rounded-2xl p-8">
-                <h2 className="font-sora text-xl font-semibold text-brand-text mb-6">Enviar mensagem</h2>
-                <LeadForm type="short" source="contato" ctaLabel="Enviar mensagem" />
-              </div>
-            </SectionReveal>
-          </div>
+          <SectionReveal instant>
+            <div className="bg-brand-surface1 border border-[#3A231D] rounded-2xl p-6 md:p-8">
+              <h2 className="font-sora text-xl font-semibold text-brand-text mb-6">Agendar conversa estratégica</h2>
+              <ContactForm source="contato" />
+            </div>
+          </SectionReveal>
         </div>
       </section>
     </div>

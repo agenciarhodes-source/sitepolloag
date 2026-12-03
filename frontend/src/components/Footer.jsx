@@ -1,22 +1,16 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, Mail, MessageSquare, MapPin } from 'lucide-react';
 import { SITE, whatsappLink, CTA_URL } from '@/seo/config';
+import { CTA_LABEL, CAPABILITIES, SIGNATURE } from '@/content/site';
 
 const LINKS = {
-  solucoes: [
-    { label: 'Tráfego Pago', to: '/trafego-pago' },
-    { label: 'Redes Sociais', to: '/redes-sociais' },
-    { label: 'WhatsApp com IA', to: '/whatsapp-ia' },
-    { label: 'IA Aplicada', to: '/ia-aplicada' },
-    { label: 'CRM', to: '/crm' },
-    { label: 'SEO', to: '/seo' },
-  ],
+  solucoes: CAPABILITIES.map((c) => ({ label: c.title, to: c.to })),
   empresa: [
+    { label: 'Consultoria', to: '/consultoria' },
+    { label: 'Flip OS', to: '/flip-os' },
+    { label: 'Como trabalhamos', to: '/metodo' },
     { label: 'Soluções', to: '/solucoes' },
-    { label: 'Método', to: '/metodo' },
     { label: 'Sobre', to: '/sobre' },
-    { label: 'Blog', to: '/conteudos' },
-    { label: 'Diagnóstico', to: '/diagnostico' },
     { label: 'Contato', to: '/contato' },
   ],
 };
@@ -28,13 +22,14 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12">
           <div className="lg:col-span-2">
             <span className="font-sora font-bold text-2xl"><span className="text-white">pollo</span><span className="gradient-text">.ag</span></span>
+            <p className="font-sora text-brand-text text-base mt-2">{SIGNATURE}</p>
             <p className="text-brand-subtle text-sm mt-4 leading-relaxed max-w-xs">
-              Agência de marketing de performance em Teresina – PI. Tráfego pago, CRM, redes sociais e automação com IA para empresas de todo o Brasil.
+              Consultoria estratégica e inteligência institucional para empresas que querem crescer com rentabilidade e controle. Sede em Teresina – PI, atendimento em todo o Brasil.
             </p>
           </div>
 
           <div>
-            <p className="text-xs font-semibold text-brand-subtle uppercase tracking-widest mb-4">Serviços</p>
+            <p className="text-xs font-semibold text-brand-subtle uppercase tracking-widest mb-4">Competências</p>
             <ul className="space-y-3">
               {LINKS.solucoes.map((item) => (
                 <li key={item.to}>
@@ -45,7 +40,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <p className="text-xs font-semibold text-brand-subtle uppercase tracking-widest mb-4">Empresa</p>
+            <p className="text-xs font-semibold text-brand-subtle uppercase tracking-widest mb-4">Pollo.ag</p>
             <ul className="space-y-3">
               {LINKS.empresa.map((item) => (
                 <li key={item.to}>
@@ -83,11 +78,11 @@ export default function Footer() {
             <div className="flex flex-col md:flex-row items-center gap-4 md:gap-8">
               <p className="text-xs text-brand-subtle">© {new Date().getFullYear()} pollo.ag. Todos os direitos reservados.</p>
               <a href={CTA_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-brand-cta text-sm font-medium hover:underline">
-                Quero meu diagnóstico <ArrowRight size={14} />
+                {CTA_LABEL} <ArrowRight size={14} />
               </a>
             </div>
             <p className="text-xs text-brand-subtle text-center md:text-right">
-              Sem spam. Seus dados ficam protegidos (LGPD).
+              Flip OS é a tecnologia proprietária da Pollo.ag.
             </p>
           </div>
         </div>

@@ -27,6 +27,8 @@ const Solucoes = lazyPage(() => import("@/pages/Solucoes"));
 const LandingSEO = lazyPage(() => import("@/pages/LandingSEO"));
 const LandingCRM = lazyPage(() => import("@/pages/LandingCRM"));
 const Metodo = lazyPage(() => import("@/pages/Metodo"));
+const Consultoria = lazyPage(() => import("@/pages/Consultoria"));
+const FlipOS = lazyPage(() => import("@/pages/FlipOS"));
 const Blog = lazyPage(() => import("@/pages/Blog"));
 const BlogPost = lazyPage(() => import("@/pages/BlogPost"));
 const Sobre = lazyPage(() => import("@/pages/Sobre"));
@@ -46,11 +48,13 @@ export const REDIRECTS = {
   "/solucoes/ia-first": "/ia-aplicada",
   "/solucoes/crm-base": "/crm",
   "/solucoes/seo-conteudo": "/seo",
+  "/metodologia": "/metodo",
+  "/flipos": "/flip-os",
 };
 
 // Página a pré-carregar para cada rota (usado no index.js antes do primeiro render).
 const ROUTE_PAGES = {
-  "/": Home, "/solucoes": Solucoes, "/seo": LandingSEO, "/crm": LandingCRM, "/metodo": Metodo,
+  "/": Home, "/solucoes": Solucoes, "/seo": LandingSEO, "/crm": LandingCRM, "/metodo": Metodo, "/consultoria": Consultoria, "/flip-os": FlipOS,
   "/conteudos": Blog, "/sobre": Sobre, "/contato": Contato, "/diagnostico": Diagnostico,
   "/trafego-pago": LandingTrafegoPago, "/whatsapp-ia": LandingWhatsApp, "/ia-aplicada": LandingIA,
   "/redes-sociais": LandingRedes,
@@ -128,6 +132,8 @@ function App() {
               <Route path="/seo" element={<LandingSEO />} />
               <Route path="/crm" element={<LandingCRM />} />
               <Route path="/metodo" element={<Metodo />} />
+              <Route path="/consultoria" element={<Consultoria />} />
+              <Route path="/flip-os" element={<FlipOS />} />
               <Route path="/conteudos" element={<Blog />} />
               <Route path="/conteudos/:slug" element={<BlogPost />} />
               <Route path="/sobre" element={<Sobre />} />

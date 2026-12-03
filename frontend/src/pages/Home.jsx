@@ -1,393 +1,42 @@
-import { useRef } from 'react';
-import { Link } from 'react-router-dom';
-import { motion, useScroll, useTransform } from 'framer-motion';
-import CountUp from '@/components/CountUp';
 import SectionReveal, { StaggerContainer, StaggerItem } from '@/components/SectionReveal';
 import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from '@/components/ui/accordion';
-import { ArrowRight, Zap, TrendingUp, Database, CheckCircle, ChevronRight, MessageSquare } from 'lucide-react';
-import { CTA_URL } from '@/seo/config';
+  Section, Heading, CtaButton, GhostLink, TextLink, ArchitectureDiagram, MissionDemo,
+  MetricsExample, FaqList, FinalCta,
+} from '@/components/v2';
+import {
+  PAINS, SOLUTION_BLOCKS, PILLARS, LEVELS, METHOD, METRICS_PRIMARY, METRICS_SECONDARY,
+  DIFFERENTIALS, SEGMENTS, EVIDENCE_STEPS, LAUNCH_EXAMPLE,
+} from '@/content/site';
+import { Layers, Compass, Repeat, Wallet, BookOpen, BarChart3, ListChecks, ShieldCheck, TrendingUp } from 'lucide-react';
 
-const PILLARS = [
-  {
-    icon: Zap,
-    title: 'IA-first & Automações',
-    desc: 'Reduza retrabalho e tempo de resposta com automação inteligente e governança humana no centro.',
-    to: '/ia-aplicada',
-  },
-  {
-    icon: TrendingUp,
-    title: 'Growth & Performance',
-    desc: 'Aquisição + CRO com rotina de teste semanal. Tráfego com ROI explicável, não campanhas no escuro.',
-    to: '/trafego-pago',
-  },
-  {
-    icon: Database,
-    title: 'CRM & Base',
-    desc: 'Ativação, retenção e reativação para elevar LTV e reduzir churn. CRM como motor de receita.',
-    to: '/crm',
-  },
-];
-
-const METHOD_STEPS = [
-  { num: '01', title: 'Diagnóstico', desc: 'Tracking, baseline e mapeamento de gargalos. Onde está o atrito do seu funil?' },
-  { num: '02', title: 'Arquitetura', desc: 'Fluxos, dados, jornadas e governança. Blueprint completo da operação.' },
-  { num: '03', title: 'Implementação', desc: 'Pilotos, automações, páginas, CRM. Quick wins em 2–4 semanas.' },
-  { num: '04', title: 'Otimização', desc: 'Cadência semanal + KPIs + playbooks. Previsibilidade em 60–90 dias.' },
-];
-
-const KPIS = [
-  { value: 32, suffix: '%', label: 'Aumento de conversão', sublabel: '' },
-  { value: 18, suffix: '%', label: 'Redução de churn', sublabel: '' },
-  { value: 22, suffix: '%', label: 'Crescimento de LTV', sublabel: '' },
-];
-
-const DELIVERABLES = [
-  'Mapa completo do funil com gargalos identificados',
-  'Blueprint de automação e arquitetura de processos',
-  'Quick wins com prioridade de impacto',
-  'Roadmap 30/60/90 dias',
-  'Proposta de implementação com escopo e KPIs',
-];
-
-const FAQ_ITEMS = [
-  { q: 'Quanto custa?', a: 'O diagnóstico inicial tem um valor fixo. A partir dos resultados, desenhamos uma proposta de implementação com escopo e investimento alinhados à sua realidade. Fale com a gente para receber os detalhes.' },
-  { q: 'Em quanto tempo vejo resultado?', a: 'Quick wins chegam em 2–4 semanas. Previsibilidade consistente com KPIs estáveis: em 60–90 dias. Cada etapa tem entregáveis claros para que você acompanhe o progresso.' },
-  { q: 'Vocês executam ou só consultam?', a: 'Os dois. Diagnóstico + execução com rotina + handoff estruturado. Não deixamos um relatório na sua mesa: implementamos, medimos e otimizamos ao longo do projeto.' },
-  { q: 'Preciso trocar de ferramentas?', a: 'Em geral, não. Integramos e ajustamos o stack atual. Se houver necessidade de migração, isso aparece no diagnóstico com justificativa e custo-benefício claro.' },
-  { q: 'Como medimos os resultados?', a: 'Com tracking configurado desde o início. KPIs acordados antes de começar. Relatório semanal e reunião de cadência para ajustes. Métricas que importam: conversão, LTV, churn, CAC.' },
-  { q: 'Como garantem LGPD?', a: 'Governança desde o início: acessos mínimos, logs de auditoria, políticas claras de uso de dados. Só acessamos o que é necessário para o projeto.' },
-  { q: 'E meu time, como fica?', a: 'IA reduz o repetitivo. O time ganha foco e qualidade. Trabalhamos em conjunto com seu time, transferindo conhecimento e criando playbooks para operação continuada.' },
-  { q: 'Como começamos?', a: 'Call de 30 min para alinhamento. Em seguida, diagnóstico de 7–10 dias. Depois, blueprint e proposta de implementação. Sem burocracia, sem compromisso imediato.' },
-];
+const PAIN_ICONS = [Layers, Compass, Repeat, Wallet];
+const PILLAR_ICONS = [TrendingUp, BookOpen, BarChart3, ListChecks, ShieldCheck];
 
 function Hero() {
-  const ref = useRef(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
-  const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '30%']);
-
   return (
-    <section ref={ref} className="relative min-h-screen flex items-center overflow-hidden">
-      <motion.div
-        style={{ y: bgY }}
-        className="absolute inset-0 bg-cover bg-center scale-110"
-        style={{
-          backgroundImage: `url(https://images.unsplash.com/photo-1764258559965-6de87677a260?crop=entropy&cs=srgb&fm=jpg&q=85)`,
-          y: bgY,
-          scale: 1.1,
-        }}
-      />
-      <div className="absolute inset-0 bg-[#160907]/85" />
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#160907]" />
-      <div className="absolute top-0 left-0 right-0 h-px gradient-bg opacity-60" />
-
-      <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12 py-32 pt-40">
-        <motion.div
-          initial={{ opacity: 0, y: 50 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: 'easeOut' }}
-          className="max-w-3xl"
-        >
-          <h1 className="font-sora text-5xl md:text-6xl lg:text-7xl font-bold text-brand-text leading-[1.1] tracking-tight">
-            Crescimento com{' '}
-            <span className="gradient-text">previsibilidade</span>{' '}
-            usando IA-first e método.
+    <section className="relative overflow-hidden hero-glow grain pt-32 md:pt-40 pb-20 md:pb-28" aria-labelledby="hero-title">
+      <div className="absolute inset-0 diag-stripes opacity-60" aria-hidden="true" />
+      <div className="relative max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        <SectionReveal instant className="lg:col-span-7">
+          <p className="text-brand-cta font-semibold text-sm md:text-base mb-4">Consultoria estratégica + inteligência institucional</p>
+          <h1 id="hero-title" className="font-sora text-4xl sm:text-5xl lg:text-6xl font-bold text-brand-text leading-[1.06] tracking-tight text-balance">
+            Inteligência para fazer sua empresa <span className="gradient-text">crescer.</span>
           </h1>
-
           <p className="text-brand-muted text-lg md:text-xl mt-6 leading-relaxed max-w-2xl">
-            Diagnóstico → blueprint → implementação → otimização contínua, com humano no centro.
+            A Pollo.ag combina consultoria estratégica contínua e tecnologia própria para compreender seu negócio, conectar informações, orientar decisões e apoiar a execução de estratégias de crescimento, rentabilidade e controle.
           </p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.5 }}
-            className="flex flex-col sm:flex-row gap-4 mt-10"
-          >
-            <a href={CTA_URL} target="_blank" rel="noopener noreferrer" data-testid="hero-cta-primary"
-              className="inline-flex items-center justify-center gap-2 bg-brand-cta text-white font-semibold px-8 py-4 rounded-full hover:brightness-125 transition-all duration-300 shadow-[0_0_30px_rgba(202,110,35,0.3)] text-base">
-              Quero meu diagnóstico <ArrowRight size={18} />
-            </a>
-            <Link
-              to="/metodo"
-              data-testid="hero-cta-secondary"
-              className="inline-flex items-center justify-center gap-2 border border-[#3A231D] text-brand-muted hover:bg-[#3A231D]/30 hover:text-brand-text font-medium px-8 py-4 rounded-full transition-all duration-300 text-base"
-            >
-              Ver método
-            </Link>
-          </motion.div>
-        </motion.div>
-      </div>
-
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.5, duration: 1 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
-      >
-        <span className="text-xs text-brand-subtle">Scroll</span>
-        <div className="w-px h-8 bg-gradient-to-b from-brand-cta to-transparent" />
-      </motion.div>
-    </section>
-  );
-}
-
-function ProblemSection() {
-  return (
-    <section className="py-24 bg-brand-surface1">
-      <div className="max-w-7xl mx-auto px-6 md:px-12">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-          <SectionReveal>
-            <h2 className="font-sora text-3xl md:text-4xl font-semibold text-brand-text leading-tight">
-              Crescer sem processo custa caro.
-            </h2>
-            <p className="text-brand-muted text-base mt-4 leading-relaxed">
-              CAC sobe, conversão oscila, base fica parada e churn vira normal. Times sobrecarregados sem clareza sobre o que funciona.
-            </p>
-          </SectionReveal>
-          <SectionReveal delay={0.2} direction="right">
-            <div className="bg-[#160907] border border-[#3A231D] rounded-2xl p-8">
-              <p className="text-brand-muted text-lg leading-relaxed italic">
-                "A pergunta certa não é <em className="text-brand-cta not-italic">como crescer mais rápido</em> — é <em className="text-brand-text not-italic font-medium">onde está o atrito do seu funil e da sua operação?</em>"
-              </p>
-              <div className="mt-6 pt-6 border-t border-[#3A231D] grid grid-cols-2 gap-4">
-                {[
-                  { label: 'CAC subindo', icon: '↑' },
-                  { label: 'Conversão oscilando', icon: '~' },
-                  { label: 'Base parada', icon: '■' },
-                  { label: 'Churn sem controle', icon: '↓' },
-                ].map((item) => (
-                  <div key={item.label} className="flex items-center gap-2">
-                    <span className="text-[#A34E1B] font-bold">{item.icon}</span>
-                    <span className="text-brand-subtle text-sm">{item.label}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </SectionReveal>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function PilarsSection() {
-  return (
-    <section id="solucoes" className="py-24">
-      <div className="max-w-7xl mx-auto px-6 md:px-12">
-        <SectionReveal className="text-center mb-16">
-          <h2 className="font-sora text-3xl md:text-4xl font-semibold text-brand-text">Três pilares, um sistema.</h2>
-          <p className="text-brand-subtle text-base mt-3 max-w-xl mx-auto">
-            Aquisição, conversão e retenção integradas — não canais isolados.
+          <p className="text-brand-subtle text-base mt-4 leading-relaxed max-w-2xl">
+            Com o Flip OS, construímos uma inteligência que evolui com a sua empresa e trabalha em direção aos seus objetivos, de acordo com as capacidades e integrações disponíveis.
           </p>
+          <div className="flex flex-col sm:flex-row gap-4 mt-9">
+            <CtaButton testId="hero-cta-primary" />
+            <GhostLink to="/metodo">Conhecer nossa metodologia</GhostLink>
+          </div>
+          <p className="text-brand-subtle text-sm mt-6">Tecnologia própria. Acompanhamento humano. Foco em resultados empresariais.</p>
         </SectionReveal>
-        <StaggerContainer className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {PILLARS.map((pillar) => {
-            const Icon = pillar.icon;
-            return (
-              <StaggerItem key={pillar.title}>
-                <Link
-                  to={pillar.to}
-                  data-testid={`pillar-${pillar.title.toLowerCase().replace(/\s+/g, '-')}`}
-                  className="group block bg-[#1E0D0A] border border-[#3A231D] rounded-2xl p-8 hover:border-[#CA6E23]/50 transition-all duration-300 hover:-translate-y-1 h-full"
-                >
-                  <div className="w-12 h-12 rounded-xl gradient-bg flex items-center justify-center mb-6">
-                    <Icon size={22} className="text-[#160907]" />
-                  </div>
-                  <h3 className="font-sora text-xl font-semibold text-brand-text mb-3">{pillar.title}</h3>
-                  <p className="text-brand-subtle text-sm leading-relaxed">{pillar.desc}</p>
-                  <div className="flex items-center gap-2 mt-6 text-brand-cta text-sm font-medium group-hover:gap-3 transition-all">
-                    Ver solução <ChevronRight size={14} />
-                  </div>
-                </Link>
-              </StaggerItem>
-            );
-          })}
-        </StaggerContainer>
-        {/* Destaque WhatsApp IA */}
-        <SectionReveal className="mt-6">
-          <Link
-            to="/whatsapp-ia"
-            data-testid="pillar-whatsapp-ia"
-            className="group flex flex-col md:flex-row items-center gap-6 bg-gradient-to-r from-[#1E0D0A] to-[#24110E] border border-[#CA6E23]/40 rounded-2xl p-8 hover:border-[#CA6E23]/80 transition-all duration-300 hover:-translate-y-1"
-          >
-            <div className="w-12 h-12 rounded-xl gradient-bg flex items-center justify-center flex-shrink-0">
-              <MessageSquare size={22} className="text-[#160907]" />
-            </div>
-            <div className="flex-1 text-center md:text-left">
-              <div className="inline-flex items-center gap-2 text-xs font-semibold text-brand-cta uppercase tracking-widest mb-1">
-                <span className="w-1.5 h-1.5 rounded-full bg-brand-cta animate-pulse" /> Novo
-              </div>
-              <h3 className="font-sora text-xl font-semibold text-brand-text">WhatsApp + IA: máquina de vendas</h3>
-              <p className="text-brand-subtle text-sm mt-1">Captação, qualificação, score, CRM e Meta — tudo integrado em uma operação comercial com multiagentes.</p>
-            </div>
-            <div className="flex items-center gap-2 text-brand-cta text-sm font-medium group-hover:gap-3 transition-all flex-shrink-0">
-              Conhecer <ChevronRight size={14} />
-            </div>
-          </Link>
-        </SectionReveal>
-      </div>
-    </section>
-  );
-}
-
-function MethodSection() {
-  return (
-    <section id="metodo" className="py-24 bg-brand-surface1">
-      <div className="max-w-7xl mx-auto px-6 md:px-12">
-        <SectionReveal className="mb-16">
-          <h2 className="font-sora text-3xl md:text-4xl font-semibold text-brand-text">
-            Método em 4 etapas.
-          </h2>
-          <p className="text-brand-subtle text-base mt-3 max-w-xl">
-            Não prometemos mágica. Entregamos diagnóstico, arquitetura, execução com cadência e otimização contínua.
-          </p>
-        </SectionReveal>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {METHOD_STEPS.map((step, i) => (
-            <SectionReveal key={step.num} delay={i * 0.1}>
-              <div className="relative bg-[#160907] border border-[#3A231D] rounded-2xl p-6 h-full group hover:border-[#CA6E23]/40 transition-colors duration-300">
-                <div className="text-4xl font-sora font-bold gradient-text mb-4">{step.num}</div>
-                <h3 className="font-sora text-lg font-semibold text-brand-text mb-2">{step.title}</h3>
-                <p className="text-brand-subtle text-sm leading-relaxed">{step.desc}</p>
-              </div>
-            </SectionReveal>
-          ))}
-        </div>
-        <SectionReveal className="mt-8 text-center">
-          <Link to="/metodo" className="inline-flex items-center gap-2 text-brand-cta font-medium text-sm hover:underline">
-            Ver método completo <ArrowRight size={14} />
-          </Link>
-        </SectionReveal>
-      </div>
-    </section>
-  );
-}
-
-function KPIsSection() {
-  return (
-    <section className="py-24">
-      <div className="max-w-7xl mx-auto px-6 md:px-12">
-        <SectionReveal className="text-center mb-12">
-          <h2 className="font-sora text-3xl md:text-4xl font-semibold text-brand-text">Números que aparecem no board.</h2>
-        </SectionReveal>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {KPIS.map((kpi, i) => (
-            <SectionReveal key={kpi.label} delay={i * 0.15}>
-              <div className="bg-[#1E0D0A] border border-[#3A231D] rounded-2xl p-8 text-center group hover:border-[#CA6E23]/40 transition-colors duration-300">
-                <div className="font-sora text-5xl md:text-6xl font-bold gradient-text">
-                  <CountUp
-                    start={0}
-                    end={kpi.value}
-                    suffix={kpi.suffix}
-                    enableScrollSpy
-                    scrollSpyOnce
-                    duration={2.5}
-                  />
-                </div>
-                <p className="text-brand-muted font-medium mt-3">{kpi.label}</p>
-              </div>
-            </SectionReveal>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function OfertaSection() {
-  return (
-    <section className="py-24 bg-brand-surface1">
-      <div className="max-w-7xl mx-auto px-6 md:px-12">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
-          <SectionReveal>
-            <h2 className="font-sora text-3xl md:text-4xl font-semibold text-brand-text leading-tight">
-              Diagnóstico IA-first<br />
-              <span className="gradient-text">em 7–10 dias.</span>
-            </h2>
-            <p className="text-brand-muted text-base mt-4 leading-relaxed">
-              Uma análise completa da sua operação: funil, tracking, automações e CRM. O que você recebe:
-            </p>
-            <ul className="space-y-3 mt-6">
-              {DELIVERABLES.map((d) => (
-                <li key={d} className="flex items-start gap-3">
-                  <CheckCircle size={18} className="text-brand-cta mt-0.5 flex-shrink-0" />
-                  <span className="text-brand-muted text-sm">{d}</span>
-                </li>
-              ))}
-            </ul>
-
-          </SectionReveal>
-          <SectionReveal delay={0.2}>
-            <div className="bg-[#160907] border border-[#3A231D] rounded-2xl p-8 flex flex-col items-center text-center">
-              <h3 className="font-sora text-xl font-semibold text-brand-text mb-6">Agendar diagnóstico estratégico</h3>
-              <a href={CTA_URL} target="_blank" rel="noopener noreferrer" data-testid="cta-home-oferta"
-                className="inline-flex items-center justify-center gap-2 bg-brand-cta text-white font-semibold px-10 py-5 rounded-full hover:brightness-125 transition-all duration-300 shadow-[0_0_30px_rgba(202,110,35,0.35)] text-base w-full">
-                Quero meu diagnóstico <ArrowRight size={18} />
-              </a>
-              <p className="text-brand-subtle text-xs mt-4">Sem spam. Seus dados ficam protegidos (LGPD).</p>
-            </div>
-          </SectionReveal>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function FAQSection() {
-  return (
-    <section className="py-24">
-      <div className="max-w-3xl mx-auto px-6 md:px-12">
-        <SectionReveal className="text-center mb-12">
-          <h2 className="font-sora text-3xl md:text-4xl font-semibold text-brand-text">Perguntas frequentes.</h2>
-        </SectionReveal>
-        <Accordion type="single" collapsible className="space-y-3">
-          {FAQ_ITEMS.map((item, i) => (
-            <AccordionItem
-              key={i}
-              value={`item-${i}`}
-              data-testid={`faq-item-${i}`}
-              className="bg-[#1E0D0A] border border-[#3A231D] rounded-xl px-6 py-1 hover:border-[#CA6E23]/40 transition-colors"
-            >
-              <AccordionTrigger className="font-sora font-medium text-brand-text text-left hover:no-underline py-4">
-                {item.q}
-              </AccordionTrigger>
-              <AccordionContent className="text-brand-subtle text-sm leading-relaxed pb-4">
-                {item.a}
-              </AccordionContent>
-            </AccordionItem>
-          ))}
-        </Accordion>
-      </div>
-    </section>
-  );
-}
-
-function CTABanner() {
-  return (
-    <section className="py-24 relative overflow-hidden">
-      <div className="absolute inset-0 gradient-bg opacity-10" />
-      <div className="absolute top-0 left-0 right-0 h-px gradient-bg opacity-60" />
-      <div className="relative max-w-4xl mx-auto px-6 md:px-12 text-center">
-        <SectionReveal>
-          <h2 className="font-sora text-3xl md:text-5xl font-bold text-brand-text leading-tight">
-            Previsibilidade começa com um diagnóstico.
-          </h2>
-          <p className="text-brand-subtle text-base md:text-lg mt-4 max-w-xl mx-auto">
-            Em 7–10 dias, você sabe onde está o gargalo e o que fazer a seguir.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center mt-10">
-            <a href={CTA_URL} target="_blank" rel="noopener noreferrer" data-testid="cta-banner-primary"
-              className="inline-flex items-center justify-center gap-2 bg-brand-cta text-white font-semibold px-10 py-4 rounded-full hover:brightness-125 transition-all duration-300 shadow-[0_0_30px_rgba(202,110,35,0.3)] text-base">
-              Quero meu diagnóstico <ArrowRight size={18} />
-            </a>
-            <a href={CTA_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 border border-[#3A231D] text-brand-muted hover:bg-[#3A231D]/30 font-medium px-8 py-4 rounded-full transition-all duration-300 text-base">
-              Falar com especialista
-            </a>
+        <SectionReveal instant className="lg:col-span-5">
+          <div className="bg-[#160907]/80 backdrop-blur border border-[#3A231D] rounded-3xl p-5 md:p-6 shadow-[0_30px_80px_rgba(0,0,0,.45)]">
+            <ArchitectureDiagram compact />
           </div>
         </SectionReveal>
       </div>
@@ -395,17 +44,258 @@ function CTABanner() {
   );
 }
 
+function Problem() {
+  return (
+    <Section tone="alt" labelledBy="problema">
+      <Heading id="problema" title="Sua empresa não precisa de mais ferramentas desconectadas. Precisa de inteligência para crescer."
+        text="Muitas empresas possuem sistemas, equipes, dados e investimentos, mas têm dificuldade de transformar tudo isso em decisões coordenadas e resultados consistentes. O desafio não é apenas operar com eficiência: é entender o que realmente contribui para o crescimento e a rentabilidade." />
+      <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {PAINS.map((p, i) => {
+          const Icon = PAIN_ICONS[i];
+          return (
+            <StaggerItem key={p.title}>
+              <div className="h-full bg-[#160907] border border-[#3A231D] rounded-2xl p-6">
+                <Icon size={22} className="text-brand-cta mb-4" aria-hidden="true" />
+                <h3 className="font-sora text-lg font-semibold text-brand-text mb-2">{p.title}</h3>
+                <p className="text-brand-subtle text-sm leading-relaxed">{p.desc}</p>
+              </div>
+            </StaggerItem>
+          );
+        })}
+      </StaggerContainer>
+    </Section>
+  );
+}
+
+function Solution() {
+  return (
+    <Section labelledBy="solucao">
+      <Heading id="solucao" title="Estratégia humana. Inteligência institucional. Execução contínua."
+        text="Atuamos ao lado do empresário para compreender sua operação, organizar prioridades e acompanhar indicadores. O Flip OS foi concebido para ampliar essa capacidade ao conectar dados, memória, raciocínio, agentes, processos e ferramentas, preservando o contexto e acompanhando os objetivos ao longo do tempo, dentro das integrações e permissões disponíveis." />
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+        {SOLUTION_BLOCKS.map((b, i) => (
+          <SectionReveal key={b.title} delay={i * 0.1}>
+            <div className={`h-full rounded-2xl p-7 border ${i === 1 ? 'border-[#CA6E23]/60 bg-gradient-to-b from-[#2a120c] to-[#1E0D0A]' : 'border-[#3A231D] bg-brand-surface1'}`}>
+              <p className="font-sora text-4xl font-bold gradient-text mb-4">{i + 1}</p>
+              <h3 className="font-sora text-xl font-semibold text-brand-text mb-3">{b.title}</h3>
+              <p className="text-brand-subtle text-sm leading-relaxed mb-6">{b.desc}</p>
+              <TextLink to={b.to}>{b.link}</TextLink>
+            </div>
+          </SectionReveal>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
+function Pillars() {
+  return (
+    <Section tone="alt" labelledBy="pilares">
+      <Heading id="pilares" title="Inteligência a serviço do desempenho da sua empresa."
+        text="Cinco princípios orientam a nossa oferta e a evolução da nossa tecnologia." />
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        {PILLARS.map((p, i) => {
+          const Icon = PILLAR_ICONS[i];
+          return (
+            <SectionReveal key={p.title} delay={i * 0.06}>
+              <div className="h-full bg-[#160907] border border-[#3A231D] rounded-2xl p-6">
+                <div className="w-11 h-11 rounded-xl gradient-bg grid place-items-center mb-5"><Icon size={20} className="text-[#160907]" aria-hidden="true" /></div>
+                <h3 className="font-sora text-base font-semibold text-brand-text mb-2">{p.title}</h3>
+                <p className="text-brand-subtle text-sm leading-relaxed">{p.desc}</p>
+              </div>
+            </SectionReveal>
+          );
+        })}
+      </div>
+    </Section>
+  );
+}
+
+function FlipOs() {
+  return (
+    <Section labelledBy="flipos" className="grain">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
+        <div>
+          <Heading id="flipos" title="Conheça o Flip OS, nosso sistema operacional de inteligência institucional."
+            text="Uma inteligência concebida para compreender a empresa, preservar seu conhecimento, conectar sistemas, coordenar competências e acompanhar seus objetivos. O Flip OS reúne inteligência artificial, dados, memória empresarial, agentes e ferramentas em uma estrutura de planejamento, colaboração e execução autorizada. Não é o serviço inteiro: é a infraestrutura que potencializa o trabalho da Pollo.ag e do empresário." />
+          <SectionReveal>
+            <blockquote className="border-l-2 border-[#CA6E23] pl-5 font-sora text-lg md:text-xl text-brand-text leading-relaxed">
+              Sua empresa não precisa começar do zero a cada conversa. O conhecimento deve permanecer, as decisões devem ter continuidade e as ações devem estar conectadas aos objetivos do negócio.
+            </blockquote>
+          </SectionReveal>
+          <SectionReveal className="mt-10">
+            <p className="font-sora font-semibold text-brand-text mb-4">Mais do que um software com IA</p>
+            <ol className="flex flex-col gap-3">
+              {LEVELS.map((l, i) => (
+                <li key={l.name} className={`rounded-xl border p-4 ${i === 2 ? 'border-[#CA6E23]/60 bg-[#CA6E23]/10' : 'border-[#3A231D] bg-brand-surface1'}`}>
+                  <p className="text-brand-text font-semibold text-sm">{l.name}</p>
+                  <p className="text-brand-subtle text-sm mt-1">{l.desc}</p>
+                </li>
+              ))}
+            </ol>
+          </SectionReveal>
+          <SectionReveal className="mt-8"><TextLink to="/flip-os">Conhecer o Flip OS</TextLink></SectionReveal>
+        </div>
+        <SectionReveal delay={0.15} direction="right">
+          <div className="bg-[#160907] border border-[#3A231D] rounded-3xl p-5 md:p-7">
+            <ArchitectureDiagram />
+          </div>
+        </SectionReveal>
+      </div>
+    </Section>
+  );
+}
+
+function Mission() {
+  return (
+    <Section tone="alt" labelledBy="missao">
+      <Heading id="missao" title="Você define o objetivo. A inteligência ajuda a transformar o objetivo em trabalho."
+        text="Um exemplo de como uma meta de negócio vira um plano acompanhado, com colaboração entre áreas, aprovações e aprendizado." />
+      <MissionDemo />
+      <SectionReveal className="mt-8">
+        <div className="bg-[#160907] border border-[#3A231D] rounded-2xl p-6">
+          <p className="font-sora font-semibold text-brand-text">Visão de evolução: operação coordenada de ponta a ponta</p>
+          <p className="text-brand-subtle text-sm mt-1 mb-4">Exemplo: preparar o lançamento de um produto. Possibilidade em evolução, não recurso integrado hoje.</p>
+          <ol className="flex flex-wrap gap-2">
+            {LAUNCH_EXAMPLE.map((s, i) => (
+              <li key={s} className="text-sm text-brand-muted bg-brand-surface1 border border-[#3A231D] rounded-full px-3.5 py-1.5"><span className="text-brand-cta font-semibold mr-1.5">{i + 1}</span>{s}</li>
+            ))}
+          </ol>
+        </div>
+      </SectionReveal>
+    </Section>
+  );
+}
+
+function Method() {
+  return (
+    <Section labelledBy="metodo">
+      <Heading id="metodo" title="Do diagnóstico aos resultados. Um processo contínuo de evolução."
+        text="O Método Pollo 360° se repete a cada ciclo: a consultoria é recorrente, e cada volta começa com o que aprendemos na anterior." />
+      <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4">
+        {METHOD.map((s, i) => (
+          <li key={s.title} className="list-none"><SectionReveal delay={i * 0.06} className="h-full">
+            <div className="h-full bg-brand-surface1 border border-[#3A231D] rounded-2xl p-5">
+              <span className="w-10 h-10 rounded-full border-2 border-[#CA6E23] grid place-items-center font-sora font-bold text-brand-text mb-4">{i + 1}</span>
+              <h3 className="font-sora text-base font-semibold text-brand-text mb-1.5">{s.title}</h3>
+              <p className="text-brand-subtle text-sm leading-relaxed">{s.desc}</p>
+            </div>
+          </SectionReveal></li>
+        ))}
+      </ol>
+      <SectionReveal className="mt-8"><TextLink to="/metodo">Entender como funciona</TextLink></SectionReveal>
+    </Section>
+  );
+}
+
+function Measure() {
+  return (
+    <Section tone="alt" labelledBy="medimos">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+        <div>
+          <Heading id="medimos" title="Mais do que produtividade. Resultado econômico."
+            text="Automatizar mais não significa necessariamente lucrar mais. Nossa abordagem prioriza a saúde econômica da empresa e utiliza a eficiência operacional como um meio para construir valor." />
+          <SectionReveal>
+            <p className="font-sora font-semibold text-brand-text mb-3">O que vem primeiro</p>
+            <ol className="flex flex-col gap-2 mb-8">
+              {METRICS_PRIMARY.map((m, i) => (
+                <li key={m} className="flex items-center gap-3 text-brand-muted"><span className="w-6 text-right font-sora font-bold text-brand-cta tabular-nums">{i + 1}</span>{m}</li>
+              ))}
+            </ol>
+            <p className="text-sm text-brand-subtle">Indicadores de apoio: {METRICS_SECONDARY.join(', ').toLowerCase()}.</p>
+          </SectionReveal>
+        </div>
+        <SectionReveal delay={0.15}><MetricsExample /></SectionReveal>
+      </div>
+    </Section>
+  );
+}
+
+function Differentials() {
+  return (
+    <Section labelledBy="diferenciais">
+      <Heading id="diferenciais" title="Uma parceria que conecta estratégia, tecnologia e execução." />
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-8">
+        {DIFFERENTIALS.map((d, i) => (
+          <SectionReveal key={d.title} delay={(i % 4) * 0.06}>
+            <div className="border-t-2 border-[#CA6E23]/70 pt-4">
+              <h3 className="font-sora text-base font-semibold text-brand-text mb-1.5">{d.title}</h3>
+              <p className="text-brand-subtle text-sm leading-relaxed">{d.desc}</p>
+            </div>
+          </SectionReveal>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
+function Segments() {
+  return (
+    <Section tone="alt" labelledBy="segmentos">
+      <Heading id="segmentos" title="Inteligência aplicada à realidade do seu negócio."
+        text="Exemplos de aplicação. O escopo de cada projeto é definido depois de entendermos a empresa." />
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+        {SEGMENTS.map((s, i) => (
+          <SectionReveal key={s.title} delay={i * 0.06}>
+            <div className="h-full bg-[#160907] border border-[#3A231D] rounded-2xl p-6">
+              <h3 className="font-sora text-lg font-semibold text-brand-text mb-2">{s.title}</h3>
+              <p className="text-brand-subtle text-sm leading-relaxed">{s.desc}</p>
+            </div>
+          </SectionReveal>
+        ))}
+      </div>
+      <SectionReveal className="mt-8"><TextLink to="/solucoes">Ver soluções</TextLink></SectionReveal>
+    </Section>
+  );
+}
+
+function Evidence() {
+  return (
+    <Section labelledBy="evidencias">
+      <Heading id="evidencias" title="Estratégia acompanhada por evidências."
+        text="Cada iniciativa é avaliada contra uma linha de base, com custos e benefícios à vista. É assim que separamos o que gerou resultado do que só gerou atividade." />
+      <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {EVIDENCE_STEPS.map((s, i) => (
+          <li key={s.title} className="list-none"><SectionReveal delay={i * 0.06} className="h-full">
+            <div className="h-full bg-brand-surface1 border border-[#3A231D] rounded-2xl p-6">
+              <p className="font-sora text-3xl font-bold gradient-text mb-3">{String(i + 1).padStart(2, '0')}</p>
+              <h3 className="font-sora text-base font-semibold text-brand-text mb-1.5">{s.title}</h3>
+              <p className="text-brand-subtle text-sm leading-relaxed">{s.desc}</p>
+            </div>
+          </SectionReveal></li>
+        ))}
+      </ol>
+    </Section>
+  );
+}
+
+function Faq() {
+  return (
+    <Section tone="alt" labelledBy="faq">
+      <div className="max-w-3xl mx-auto">
+        <Heading id="faq" title="Perguntas frequentes." center />
+        <FaqList />
+      </div>
+    </Section>
+  );
+}
+
 export default function Home() {
   return (
     <div data-testid="home-page">
       <Hero />
-      <ProblemSection />
-      <PilarsSection />
-      <MethodSection />
-      <KPIsSection />
-      <OfertaSection />
-      <FAQSection />
-      <CTABanner />
+      <Problem />
+      <Solution />
+      <Pillars />
+      <FlipOs />
+      <Mission />
+      <Method />
+      <Measure />
+      <Differentials />
+      <Segments />
+      <Evidence />
+      <Faq />
+      <FinalCta />
     </div>
   );
 }
