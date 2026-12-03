@@ -87,13 +87,6 @@ export const METRICS_PRIMARY = [
 ];
 export const METRICS_SECONDARY = ['Horas economizadas', 'Tarefas automatizadas', 'Volume de automações', 'Custo de IA'];
 
-// Exemplo hipotético (documento de métricas do projeto). Não é case nem resultado de cliente.
-export const METRICS_EXAMPLE = [
-  { label: 'Faturamento', before: 100, after: 25, unit: 'mil' },
-  { label: 'Despesas', before: 70, after: 15, unit: 'mil' },
-  { label: 'Lucro líquido', before: 30, after: 10, unit: 'mil' },
-];
-
 export const DIFFERENTIALS = [
   { title: 'Acompanhamento contínuo', desc: 'O relacionamento não termina na entrega de um relatório ou de uma ferramenta.' },
   { title: 'Consultoria e tecnologia integradas', desc: 'Conhecimento humano, dados e recursos tecnológicos trabalhando juntos.' },

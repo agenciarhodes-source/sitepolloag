@@ -1,5 +1,5 @@
 import SectionReveal from '@/components/SectionReveal';
-import { Section, Heading, CtaButton, GhostLink, GoalCard, MissionDemo, CheckList, FinalCta } from '@/components/v2';
+import { Section, Heading, CtaButton, GhostLink, MissionDemo, CheckList, FinalCta } from '@/components/v2';
 import { FLIP_JOURNEY, FLIP_BENEFITS, GOVERNANCE, LEVELS } from '@/content/site';
 
 export default function FlipOS() {
@@ -7,8 +7,8 @@ export default function FlipOS() {
     <div data-testid="flipos-page">
       <section className="relative overflow-hidden hero-glow grain pt-32 md:pt-40 pb-20" aria-labelledby="flipos-title">
         <div className="absolute inset-0 diag-stripes opacity-60" aria-hidden="true" />
-        <div className="relative max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <SectionReveal instant className="lg:col-span-7">
+        <div className="relative max-w-7xl mx-auto px-6 md:px-12">
+          <SectionReveal instant className="max-w-4xl">
             <p className="text-brand-cta font-semibold text-sm md:text-base mb-4">Tecnologia proprietária da Pollo.ag</p>
             <h1 id="flipos-title" className="font-sora text-4xl md:text-5xl lg:text-6xl font-bold text-brand-text leading-[1.06] text-balance">
               Flip OS: a inteligência institucional do <span className="gradient-text">seu negócio.</span>
@@ -21,7 +21,6 @@ export default function FlipOS() {
               <GhostLink to="/consultoria">Como a consultoria usa o Flip OS</GhostLink>
             </div>
           </SectionReveal>
-          <SectionReveal instant className="lg:col-span-5"><GoalCard /></SectionReveal>
         </div>
       </section>
 

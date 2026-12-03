@@ -1,7 +1,7 @@
 import SectionReveal, { StaggerContainer, StaggerItem } from '@/components/SectionReveal';
 import {
-  Section, Heading, CtaButton, GhostLink, TextLink, GoalCard, MissionDemo,
-  MetricsExample, FaqList, FinalCta,
+  Section, Heading, CtaButton, GhostLink, TextLink, MissionDemo,
+  FaqList, FinalCta,
 } from '@/components/v2';
 import {
   PAINS, SOLUTION_BLOCKS, PILLARS, LEVELS, METHOD, METRICS_PRIMARY, METRICS_SECONDARY,
@@ -16,16 +16,16 @@ function Hero() {
   return (
     <section className="relative overflow-hidden hero-glow grain pt-32 md:pt-40 pb-20 md:pb-28" aria-labelledby="hero-title">
       <div className="absolute inset-0 diag-stripes opacity-60" aria-hidden="true" />
-      <div className="relative max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-        <SectionReveal instant className="lg:col-span-7">
+      <div className="relative max-w-7xl mx-auto px-6 md:px-12">
+        <SectionReveal instant className="max-w-4xl">
           <p className="text-brand-cta font-semibold text-sm md:text-base mb-4">Consultoria estratégica + inteligência institucional</p>
-          <h1 id="hero-title" className="font-sora text-4xl sm:text-5xl lg:text-6xl font-bold text-brand-text leading-[1.06] tracking-tight text-balance">
+          <h1 id="hero-title" className="font-sora text-4xl sm:text-5xl lg:text-7xl font-bold text-brand-text leading-[1.04] tracking-tight text-balance">
             Inteligência para fazer sua empresa <span className="gradient-text">crescer.</span>
           </h1>
-          <p className="text-brand-muted text-lg md:text-xl mt-6 leading-relaxed max-w-2xl">
+          <p className="text-brand-muted text-lg md:text-xl mt-6 leading-relaxed max-w-3xl">
             A Pollo.ag combina consultoria estratégica contínua e tecnologia própria para compreender seu negócio, conectar informações, orientar decisões e apoiar a execução de estratégias de crescimento, rentabilidade e controle.
           </p>
-          <p className="text-brand-subtle text-base mt-4 leading-relaxed max-w-2xl">
+          <p className="text-brand-subtle text-base mt-4 leading-relaxed max-w-3xl">
             Com o Flip OS, construímos uma inteligência que evolui com a sua empresa e trabalha em direção aos seus objetivos, de acordo com as capacidades e integrações disponíveis.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 mt-9">
@@ -33,9 +33,6 @@ function Hero() {
             <GhostLink to="/metodo">Conhecer nossa metodologia</GhostLink>
           </div>
           <p className="text-brand-subtle text-sm mt-6">Tecnologia própria. Acompanhamento humano. Foco em resultados empresariais.</p>
-        </SectionReveal>
-        <SectionReveal instant className="lg:col-span-5">
-          <GoalCard />
         </SectionReveal>
       </div>
     </section>
@@ -185,20 +182,17 @@ function Measure() {
   return (
     <Section tone="alt" labelledBy="medimos">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
-        <div>
-          <Heading id="medimos" title="Mais do que produtividade. Resultado econômico."
-            text="Automatizar mais não significa necessariamente lucrar mais. Nossa abordagem prioriza a saúde econômica da empresa e utiliza a eficiência operacional como um meio para construir valor." />
-          <SectionReveal>
-            <p className="font-sora font-semibold text-brand-text mb-3">O que vem primeiro</p>
-            <ol className="flex flex-col gap-2 mb-8">
-              {METRICS_PRIMARY.map((m, i) => (
-                <li key={m} className="flex items-center gap-3 text-brand-muted"><span className="w-6 text-right font-sora font-bold text-brand-cta tabular-nums">{i + 1}</span>{m}</li>
-              ))}
-            </ol>
-            <p className="text-sm text-brand-subtle">Indicadores de apoio: {METRICS_SECONDARY.join(', ').toLowerCase()}.</p>
-          </SectionReveal>
-        </div>
-        <SectionReveal delay={0.15}><MetricsExample /></SectionReveal>
+        <Heading id="medimos" title="Mais do que produtividade. Resultado econômico."
+          text="Automatizar mais não significa necessariamente lucrar mais. Nossa abordagem prioriza a saúde econômica da empresa e utiliza a eficiência operacional como um meio para construir valor." />
+        <SectionReveal delay={0.1}>
+          <p className="font-sora font-semibold text-brand-text mb-3">O que vem primeiro</p>
+          <ol className="flex flex-col gap-2 mb-8">
+            {METRICS_PRIMARY.map((m, i) => (
+              <li key={m} className="flex items-center gap-3 text-brand-muted"><span className="w-6 text-right font-sora font-bold text-brand-cta tabular-nums">{i + 1}</span>{m}</li>
+            ))}
+          </ol>
+          <p className="text-sm text-brand-subtle">Indicadores de apoio: {METRICS_SECONDARY.join(', ').toLowerCase()}.</p>
+        </SectionReveal>
       </div>
     </Section>
   );

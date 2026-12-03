@@ -5,8 +5,7 @@ import SectionReveal from '@/components/SectionReveal';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { CTA_URL } from '@/seo/config';
 import {
-  CTA_LABEL, MISSION_GOAL, MISSION_STEPS, MISSION_CADENCE,
-  METRICS_EXAMPLE, FAQ,
+  CTA_LABEL, MISSION_GOAL, MISSION_STEPS, MISSION_CADENCE, FAQ,
 } from '@/content/site';
 
 export function Section({ id, tone = 'base', className = '', children, labelledBy }) {
@@ -53,35 +52,6 @@ export function TextLink({ to, children }) {
   );
 }
 
-// Ilustração da experiência (objetivo → plano → acompanhamento). Não mostra arquitetura nem componentes internos.
-export function GoalCard() {
-  const goals = [
-    { t: 'Recuperar clientes inativos', p: 72 },
-    { t: 'Aumentar conversão do atendimento', p: 48 },
-    { t: 'Reduzir custo por venda', p: 35 },
-  ];
-  return (
-    <figure className="bg-[#160907]/85 backdrop-blur border border-[#3A231D] rounded-3xl p-6 md:p-7 shadow-[0_30px_80px_rgba(0,0,0,.45)]" aria-label="Ilustração: um objetivo da empresa desdobrado em metas acompanhadas">
-      <p className="text-xs text-brand-subtle">Ilustração · dados hipotéticos</p>
-      <p className="text-xs text-brand-cta font-semibold mt-4">Objetivo do semestre</p>
-      <p className="font-sora text-lg md:text-xl font-semibold text-brand-text leading-snug mt-1">Crescer o faturamento preservando a margem</p>
-      <ul className="mt-6 flex flex-col gap-4">
-        {goals.map((g) => (
-          <li key={g.t}>
-            <div className="flex justify-between gap-3 text-sm"><span className="text-brand-muted">{g.t}</span><span className="text-brand-subtle tabular-nums">{g.p}%</span></div>
-            <div className="h-2 mt-1.5 rounded-full bg-[#24110E] overflow-hidden"><div className="h-full rounded-full gradient-bg" style={{ width: `${g.p}%` }} /></div>
-          </li>
-        ))}
-      </ul>
-      <div className="mt-6 grid grid-cols-2 gap-3">
-        <div className="rounded-xl border border-[#3A231D] bg-[#1E0D0A] p-3"><p className="text-xs text-brand-subtle">Próxima revisão</p><p className="text-sm text-brand-text mt-0.5">Reunião mensal</p></div>
-        <div className="rounded-xl border border-[#E8893C]/50 bg-[#CA6E23]/12 p-3"><p className="text-xs text-[#E8893C]">Aguardando você</p><p className="text-sm text-brand-text mt-0.5">Aprovar orçamento</p></div>
-      </div>
-      <figcaption className="sr-only">Exemplo ilustrativo de um objetivo com três metas, revisão mensal e uma decisão aguardando aprovação do empresário.</figcaption>
-    </figure>
-  );
-}
-
 export function MissionDemo() {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
@@ -119,40 +89,6 @@ export function MissionDemo() {
           ))}
         </ol>
       </div>
-    </div>
-  );
-}
-
-export function MetricsExample() {
-  const max = 100;
-  return (
-    <div className="bg-[#160907] border border-[#3A231D] rounded-2xl p-6 md:p-8">
-      <div className="flex flex-wrap items-baseline justify-between gap-2 mb-6">
-        <p className="font-sora font-semibold text-brand-text">Exemplo hipotético, em R$ mil por mês</p>
-        <div className="flex gap-4 text-xs text-brand-subtle">
-          <span className="inline-flex items-center gap-1.5"><i className="w-3 h-3 rounded-sm bg-[#6b5a52] inline-block" />Antes</span>
-          <span className="inline-flex items-center gap-1.5"><i className="w-3 h-3 rounded-sm bg-[#CA6E23] inline-block" />Depois</span>
-        </div>
-      </div>
-      <div className="flex flex-col gap-5" role="img" aria-label="Faturamento de 100 para 25 mil reais, despesas de 70 para 15 mil, lucro líquido de 30 para 10 mil. Margem líquida de 30% para 40%.">
-        {METRICS_EXAMPLE.map((m) => (
-          <div key={m.label}>
-            <p className="text-sm text-brand-muted mb-1.5">{m.label}</p>
-            {[['before', 'Antes', 'bg-[#6b5a52]'], ['after', 'Depois', 'bg-[#CA6E23]']].map(([k, lab, c]) => (
-              <div key={k} className="flex items-center gap-3 mb-1">
-                <div className="flex-1 h-4 bg-[#24110E] rounded-sm overflow-hidden"><div className={`h-full ${c} rounded-sm`} style={{ width: `${(m[k] / max) * 100}%` }} /></div>
-                <span className="w-24 text-right text-sm tabular-nums text-brand-text whitespace-nowrap">R$ {m[k]} mil</span>
-              </div>
-            ))}
-          </div>
-        ))}
-        <div className="grid grid-cols-2 gap-3 pt-4 border-t border-[#3A231D]">
-          <div><p className="text-xs text-brand-subtle">Margem líquida</p><p className="font-sora text-xl text-brand-text tabular-nums">30% → <span className="text-brand-cta">40%</span></p></div>
-          <div><p className="text-xs text-brand-subtle">Lucro líquido</p><p className="font-sora text-xl text-brand-text tabular-nums">R$ 30 mil → <span className="text-[#f28b6b]">R$ 10 mil</span></p></div>
-        </div>
-      </div>
-      <p className="text-brand-muted text-sm mt-5 leading-relaxed">A margem subiu 10 pontos percentuais, mas o lucro caiu R$ 20 mil. Reduzir custos não é o mesmo que prosperar.</p>
-      <p className="text-brand-subtle text-xs mt-2">Números ilustrativos. Não representam um cliente nem um resultado obtido.</p>
     </div>
   );
 }
