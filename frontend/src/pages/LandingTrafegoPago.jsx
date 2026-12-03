@@ -136,7 +136,7 @@ function HeroSection() {
         style={{ backgroundImage: 'radial-gradient(ellipse 70% 55% at 70% 35%, #A34E1B 0%, transparent 65%)' }} />
       <div className="absolute top-0 left-0 right-0 h-px gradient-bg opacity-60" />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12 py-24 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+      <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12 py-24 grid grid-cols-1 gap-16 items-center">
         <div>
           <SectionReveal>
             <h1 className="font-sora text-4xl md:text-5xl lg:text-6xl font-bold text-brand-text leading-tight">
@@ -160,28 +160,6 @@ function HeroSection() {
           </SectionReveal>
         </div>
 
-        <SectionReveal delay={0.2} direction="right" className="hidden lg:block">
-          <div className="relative">
-            <div className="absolute -inset-6 rounded-3xl bg-gradient-to-br from-[#CA6E23]/15 to-transparent blur-2xl" />
-            <div className="relative bg-[#1E0D0A] border border-[#3A231D] rounded-2xl p-6 space-y-5">
-              <p className="text-xs font-semibold text-brand-subtle uppercase tracking-widest">Benchmark de mercado 2026</p>
-              {[
-                { label: 'Retorno médio com gestão profissional', value: 'até 3x', src: 'Wordstream 2024' },
-                { label: 'Aumento de faturamento (3 meses)', value: '+40%', src: 'Campanhas com remarketing dinâmico' },
-                { label: 'Redução no custo por aquisição', value: '-30%', src: 'IA + API de Conversões' },
-                { label: 'Crescimento da publicidade digital BR', value: '+9,1%', src: 'Dentsu Global 2026' },
-              ].map((item) => (
-                <div key={item.label} className="flex items-center justify-between gap-4 border-b border-[#3A231D] pb-4 last:border-0 last:pb-0">
-                  <div>
-                    <p className="text-brand-text text-sm font-medium">{item.label}</p>
-                    <p className="text-brand-subtle text-xs">{item.src}</p>
-                  </div>
-                  <span className="font-sora font-bold text-xl gradient-text flex-shrink-0">{item.value}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </SectionReveal>
       </div>
     </section>
   );

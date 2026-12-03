@@ -35,12 +35,6 @@ const GradientText = ({ children, className = '' }) => (
 
 /* ─── DADOS ─── */
 
-const BENCHMARKS = [
-  { label: 'Marcas com presença ativa nas redes', sub: 'Crescimento médio de receita', value: 'até 2.3x' },
-  { label: 'Engajamento com conteúdo estratégico vs. genérico', sub: 'Sprout Social 2025', value: '+5.7x' },
-  { label: 'Empresas que terceirizam social media', sub: 'Crescimento no Brasil em 2025', value: '+34%' },
-  { label: 'Conteúdo em vídeo curto (Reels/Shorts)', sub: 'Maior ROI orgânico — HubSpot 2025', value: '#1' },
-];
 
 const KPIS = [
   { value: 4.9, suffix: ' bi', label: 'Usuários ativos em redes sociais no mundo em 2025', src: 'DataReportal 2025', decimals: 1 },
@@ -214,7 +208,7 @@ function HeroSection() {
       <div className="absolute top-0 left-0 right-0 h-px"
         style={{ background: 'linear-gradient(135deg,#8C3A11 0%,#A34E1B 45%,#CA6E23 100%)', opacity: 0.6 }} />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12 py-24 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center w-full">
+      <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12 py-24 grid grid-cols-1 gap-16 items-center w-full">
         {/* Esquerda */}
         <SectionReveal>
           <h1 className="font-sora font-bold text-4xl md:text-5xl lg:text-6xl leading-tight" style={{ color: '#FAF7F4' }}>
@@ -241,31 +235,6 @@ function HeroSection() {
           </div>
         </SectionReveal>
 
-        {/* Direita — Benchmark card */}
-        <SectionReveal delay={0.2} direction="right" className="hidden lg:block">
-          <div className="relative">
-            <div className="absolute -inset-6 rounded-3xl blur-2xl"
-              style={{ background: 'radial-gradient(ellipse at center, rgba(163,78,27,0.15), transparent 70%)' }} />
-            <div className="relative rounded-xl p-6 space-y-4" style={{ background: '#1E0D0A', border: '1px solid #3A231D' }}>
-              <p className="text-xs font-semibold uppercase tracking-widest mb-2" style={{ color: '#B9ABA4' }}>
-                Benchmark de Mercado 2026
-              </p>
-              {BENCHMARKS.map((b) => (
-                <div key={b.label} className="flex items-center justify-between gap-4 pb-4 last:pb-0"
-                  style={{ borderBottom: '1px solid #3A231D' }}>
-                  <div>
-                    <p className="text-sm font-medium" style={{ color: '#FAF7F4' }}>{b.label}</p>
-                    <p className="text-xs mt-0.5" style={{ color: '#B9ABA4' }}>{b.sub}</p>
-                  </div>
-                  <span className="font-sora font-bold text-xl flex-shrink-0"
-                    style={{ backgroundImage: 'linear-gradient(135deg,#8C3A11 0%,#A34E1B 45%,#CA6E23 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>
-                    {b.value}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </SectionReveal>
       </div>
     </section>
   );

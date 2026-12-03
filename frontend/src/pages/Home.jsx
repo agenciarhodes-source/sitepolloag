@@ -18,7 +18,6 @@ function Hero() {
       <div className="absolute inset-0 diag-stripes opacity-60" aria-hidden="true" />
       <div className="relative max-w-7xl mx-auto px-6 md:px-12">
         <SectionReveal instant className="max-w-4xl">
-          <p className="text-brand-cta font-semibold text-sm md:text-base mb-4">Consultoria estratégica + inteligência institucional</p>
           <h1 id="hero-title" className="font-sora text-4xl sm:text-5xl lg:text-7xl font-bold text-brand-text leading-[1.04] tracking-tight text-balance">
             Inteligência para fazer sua empresa <span className="gradient-text">crescer.</span>
           </h1>
