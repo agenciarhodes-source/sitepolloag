@@ -89,7 +89,7 @@ server.close();
 const today = new Date().toISOString().slice(0, 10);
 fs.writeFileSync(path.join(BUILD, 'robots.txt'),
   `User-agent: *\nAllow: /\nDisallow: /admin\n\nSitemap: ${SITE.url}/sitemap.xml\n`);
-const priority = (r) => (r === '/' ? '1.0' : ['/trafego-pago', '/redes-sociais', '/whatsapp-ia', '/ia-aplicada', '/crm', '/seo'].includes(r) ? '0.9' : '0.6');
+const priority = (r) => (r === '/' ? '1.0' : ['/consultoria', '/flip-os', '/metodo', '/solucoes'].includes(r) ? '0.9' : '0.6');
 fs.writeFileSync(path.join(BUILD, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
   INDEXABLE_ROUTES.map((r) => `  <url><loc>${SITE.url}${r}</loc><lastmod>${today}</lastmod><priority>${priority(r)}</priority></url>`).join('\n') +

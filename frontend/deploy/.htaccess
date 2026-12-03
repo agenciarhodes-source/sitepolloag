@@ -22,6 +22,8 @@ ErrorDocument 404 /404.html
   RewriteRule ^solucoes/ia-first/?$ /ia-aplicada [L,R=301]
   RewriteRule ^solucoes/crm-base/?$ /crm [L,R=301]
   RewriteRule ^solucoes/seo-conteudo/?$ /seo [L,R=301]
+  RewriteRule ^metodologia/?$ /metodo [L,R=301]
+  RewriteRule ^flipos/?$ /flip-os [L,R=301]
 
   # /pagina.html e /pagina/ → /pagina
   RewriteCond %{THE_REQUEST} \s/+([^?\s]+?)\.html[\s?] [NC]

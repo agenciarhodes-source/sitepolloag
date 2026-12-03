@@ -1,125 +1,77 @@
-import SectionReveal, { StaggerContainer, StaggerItem } from '@/components/SectionReveal';
-import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
-import { CTA_URL } from '@/seo/config';
+import SectionReveal from '@/components/SectionReveal';
+import { Section, Heading, CtaButton, GhostLink, FinalCta } from '@/components/v2';
+import { PILLARS } from '@/content/site';
 
-const PRINCIPLES = [
-  { title: 'Clareza executiva', desc: 'O que foi feito, por quê, e qual impacto esperado. Sem relatórios opacos.' },
-  { title: 'Governança IA', desc: 'Automação com regras, dados e revisão humana onde importa. Sem "IA milagrosa".' },
-  { title: 'Resultado sobre volume', desc: 'Métricas que aparecem no board: LTV, churn, conversão. Não vaidade.' },
-  { title: 'Processo sustentável', desc: 'Entregamos playbooks e handoff estruturado. O sistema roda sem depender de nós.' },
-];
-
-const HOW_WE_WORK = [
-  { step: '01', title: 'Diagnóstico', desc: 'Entendemos o seu negócio, stack e metas antes de propor qualquer coisa.' },
-  { step: '02', title: 'Alinhamento', desc: 'Blueprint aprovado com você antes da execução. Sem surpresas.' },
-  { step: '03', title: 'Execução', desc: 'Implementamos com cadência semanal, KPIs acompanhados e relatório regular.' },
-  { step: '04', title: 'Handoff', desc: 'Ao final, você tem playbooks, processos documentados e time capacitado.' },
+const ROLES = [
+  { name: 'Pollo.ag', desc: 'A parceira: relacionamento, diagnóstico, metodologia e acompanhamento humano.' },
+  { name: 'Consultoria', desc: 'O serviço: compreender o negócio, definir prioridades e orientar a execução.' },
+  { name: 'Flip OS', desc: 'A tecnologia: conhecimento, raciocínio, planejamento, colaboração, integração e aprendizado.' },
+  { name: 'Empresário', desc: 'O comando: define objetivos, mantém a autoridade e aprova as decisões críticas.' },
+  { name: 'Resultado', desc: 'O objetivo: crescimento sustentável, rentabilidade, caixa, demanda e retenção.' },
 ];
 
 export default function Sobre() {
   return (
-    <div data-testid="sobre-page" className="pt-20">
-      <section className="relative py-28 overflow-hidden">
-        <div className="absolute inset-0 bg-cover bg-center opacity-10"
-          style={{ backgroundImage: 'url(https://images.unsplash.com/photo-1573166364839-1bfe9196c23e?crop=entropy&cs=srgb&fm=jpg&q=85)' }} />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#160907]/60 to-[#160907]" />
-        <div className="relative max-w-7xl mx-auto px-6 md:px-12">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            <SectionReveal>
-              <h1 className="font-sora text-4xl md:text-5xl lg:text-6xl font-bold text-brand-text leading-tight">
-                IA-first com{' '}
-                <span className="gradient-text">humano no centro.</span>
-              </h1>
-              <p className="text-brand-muted text-lg mt-6 leading-relaxed">
-                A pollo.ag existe para transformar marketing, vendas e operação em um fluxo orientado por dados e IA — com método, governança e o humano no centro.
-              </p>
-              <p className="text-brand-muted text-base mt-4 leading-relaxed">
-                Crescer não é fazer mais barulho. É criar um sistema. Nós reduzimos atrito, automatizamos o repetitivo e colocamos rotina de performance no lugar de achismos.
-              </p>
-            </SectionReveal>
-            <SectionReveal delay={0.2} direction="right">
-              <div className="bg-brand-surface1 border border-[#3A231D] rounded-2xl p-8">
-                <blockquote className="font-sora text-lg font-medium text-brand-text leading-relaxed italic mb-4">
-                  "Menos ruído, mais resultado. Menos esforço disperso, mais clareza sobre o que funciona."
-                </blockquote>
-                <p className="text-brand-subtle text-sm">— Diego Martins</p>
-              </div>
-            </SectionReveal>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-20 bg-brand-surface1">
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <SectionReveal className="mb-12">
-            <h2 className="font-sora text-2xl md:text-3xl font-semibold text-brand-text">O que guia nosso trabalho.</h2>
-          </SectionReveal>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {PRINCIPLES.map((p, i) => (
-              <SectionReveal key={p.title} delay={i * 0.1}>
-                <div className="bg-[#160907] border border-[#3A231D] rounded-2xl p-6 h-full">
-                  <h3 className="font-sora text-lg font-semibold text-brand-text mb-2">{p.title}</h3>
-                  <p className="text-brand-subtle text-sm leading-relaxed">{p.desc}</p>
-                </div>
-              </SectionReveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="py-20">
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <SectionReveal className="mb-12">
-            <h2 className="font-sora text-2xl md:text-3xl font-semibold text-brand-text">Do diagnóstico ao handoff.</h2>
-          </SectionReveal>
-          <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {HOW_WE_WORK.map((item) => (
-              <StaggerItem key={item.step}>
-                <div className="bg-brand-surface1 border border-[#3A231D] rounded-2xl p-6">
-                  <div className="text-3xl font-sora font-bold gradient-text mb-3">{item.step}</div>
-                  <h3 className="font-sora font-semibold text-brand-text mb-2">{item.title}</h3>
-                  <p className="text-brand-subtle text-sm leading-relaxed">{item.desc}</p>
-                </div>
-              </StaggerItem>
-            ))}
-          </StaggerContainer>
-        </div>
-      </section>
-
-      <section className="py-20 bg-brand-surface1">
-        <div className="max-w-4xl mx-auto px-6 md:px-12 text-center">
-          <SectionReveal>
-            <h2 className="font-sora text-2xl md:text-3xl font-semibold text-brand-text mb-4">
-              Para quem é a pollo.ag?
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8 text-left">
-              <div className="bg-[#160907] border border-[#CA6E23]/30 rounded-2xl p-6">
-                <ul className="space-y-2">
-                  {['Empresas B2B com time comercial ou atendimento', 'Negócios que querem previsibilidade de crescimento', 'Quem já tem operação e quer escalar com controle', 'Times que precisam de método e não só de execução'].map((item) => (
-                    <li key={item} className="flex items-start gap-2 text-brand-muted text-sm">
-                      <span className="text-brand-cta mt-1">+</span> {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="bg-[#160907] border border-[#3A231D] rounded-2xl p-6">
-                <p className="text-xs font-semibold text-brand-subtle uppercase tracking-widest mb-3">Não é para quem</p>
-                <ul className="space-y-2">
-                  {['Busca "hack milagroso" de crescimento rápido', 'Não mede nada e não quer começar a medir', 'Não consegue sustentar rotina semanal', 'Espera resultados sem processo ou investimento'].map((item) => (
-                    <li key={item} className="flex items-start gap-2 text-brand-subtle text-sm">
-                      <span className="text-[#A34E1B] mt-1">–</span> {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+    <div data-testid="sobre-page">
+      <section className="relative overflow-hidden hero-glow grain pt-32 md:pt-40 pb-20" aria-labelledby="sobre-title">
+        <div className="absolute inset-0 diag-stripes opacity-60" aria-hidden="true" />
+        <div className="relative max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
+          <SectionReveal instant>
+            <p className="text-brand-cta font-semibold text-sm md:text-base mb-4">Sobre a Pollo.ag</p>
+            <h1 id="sobre-title" className="font-sora text-4xl md:text-5xl lg:text-6xl font-bold text-brand-text leading-[1.06] text-balance">
+              Inteligência que <span className="gradient-text">gera valor.</span>
+            </h1>
+            <p className="text-brand-muted text-lg mt-6 leading-relaxed">
+              A Pollo.ag nasceu fazendo marketing de performance, CRM e automação para empresas que queriam crescer com método. Hoje, unimos essa experiência de execução a uma consultoria estratégica contínua e a uma tecnologia própria, o Flip OS.
+            </p>
+            <p className="text-brand-muted text-base mt-4 leading-relaxed">
+              Não queremos vender inteligência artificial por si só. Queremos ajudar empresas a melhorar seu desempenho construindo uma inteligência institucional que evolui com o negócio.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 mt-9">
+              <CtaButton testId="sobre-cta-hero" />
+              <GhostLink to="/flip-os">Conhecer o Flip OS</GhostLink>
             </div>
-            <a href={CTA_URL} target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex items-center gap-2 bg-brand-cta text-white font-semibold px-8 py-4 rounded-full hover:brightness-125 transition-all duration-300">
-              Quero meu diagnóstico <ArrowRight size={18} />
-            </a>
+          </SectionReveal>
+          <SectionReveal instant>
+            <div className="bg-[#160907]/85 border border-[#3A231D] rounded-3xl p-8">
+              <blockquote className="font-sora text-xl font-medium text-brand-text leading-relaxed">
+                “Menos ruído, mais resultado. Menos esforço disperso, mais clareza sobre o que funciona.”
+              </blockquote>
+              <p className="text-brand-subtle text-sm mt-4">Diego Martins, Pollo.ag</p>
+            </div>
           </SectionReveal>
         </div>
       </section>
+
+      <Section tone="alt" labelledBy="papeis">
+        <Heading id="papeis" title="Cada um no seu papel." text="A Pollo.ag é a parceira. A consultoria é o serviço. O Flip OS é a tecnologia. O empresário mantém o comando. O resultado econômico orienta o trabalho." />
+        <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          {ROLES.map((r, i) => (
+            <li key={r.name} className="list-none"><SectionReveal delay={i * 0.06} className="h-full">
+              <div className={`h-full rounded-2xl p-6 border ${r.name === 'Resultado' ? 'border-[#CA6E23]/60 bg-[#CA6E23]/10' : 'border-[#3A231D] bg-[#160907]'}`}>
+                <h3 className="font-sora text-lg font-semibold text-brand-text mb-2">{r.name}</h3>
+                <p className="text-brand-subtle text-sm leading-relaxed">{r.desc}</p>
+              </div>
+            </SectionReveal></li>
+          ))}
+        </ol>
+      </Section>
+
+      <Section labelledBy="principios">
+        <Heading id="principios" title="O que guia o nosso trabalho." />
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-x-8 gap-y-8">
+          {PILLARS.map((p, i) => (
+            <SectionReveal key={p.title} delay={i * 0.06}>
+              <div className="border-t-2 border-[#CA6E23]/70 pt-4">
+                <h3 className="font-sora text-base font-semibold text-brand-text mb-1.5">{p.title}</h3>
+                <p className="text-brand-subtle text-sm leading-relaxed">{p.desc}</p>
+              </div>
+            </SectionReveal>
+          ))}
+        </div>
+      </Section>
+
+      <FinalCta />
     </div>
   );
 }
